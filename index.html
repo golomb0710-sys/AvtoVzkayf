@@ -9,8 +9,8 @@
 • { box-sizing: border-box; }
 body {
 font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
-background-color: var(--tg-theme-bg-color, #f4f6f8);
-color: var(--tg-theme-text-color, #222);
+background-color: var(--tg-theme-bg-color, #0f172a);
+color: var(--tg-theme-text-color, #f8fafc);
 margin: 0;
 padding: 16px;
 }
@@ -18,47 +18,72 @@ padding: 16px;
 max-width: 600px;
 margin: 0 auto;
 }
+.brand-header {
+text-align: center;
+margin-bottom: 16px;
+}
+.brand-header .badge {
+display: inline-block;
+background: #2563eb;
+color: #fff;
+font-size: 12px;
+font-weight: 700;
+letter-spacing: 1px;
+padding: 4px 12px;
+border-radius: 999px;
+margin-bottom: 6px;
+}
 .card {
-background: var(--tg-theme-secondary-bg-color, #fff);
+background: var(--tg-theme-secondary-bg-color, #1e293b);
 padding: 18px;
 margin-bottom: 20px;
-border-radius: 12px;
-box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+border-radius: 14px;
+box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+border: 1px solid rgba(255,255,255,0.08);
 }
 h2 {
 margin: 0 0 16px 0;
 font-size: 20px;
-color: #0056b3;
+color: #60a5fa;
 text-align: center;
 }
-.form-group {
+.car-photo-wrap {
+width: 100%;
 margin-bottom: 14px;
+border-radius: 10px;
+overflow: hidden;
+background: #0f172a;
+border: 1px solid rgba(255,255,255,0.1);
 }
-.form-row {
-display: flex;
-gap: 10px;
+.car-photo-wrap img {
+display: block;
+width: 100%;
+height: auto;
+max-height: 240px;
+object-fit: cover;
 }
-.form-row .form-group {
-flex: 1;
-}
+.form-group { margin-bottom: 14px; }
+.form-row { display: flex; gap: 10px; }
+.form-row .form-group { flex: 1; }
 label {
 display: block;
 margin-bottom: 5px;
 font-weight: 600;
 font-size: 13px;
+color: #cbd5e1;
 }
 input, select {
 width: 100%;
-padding: 10px;
-border: 1px solid #ccc;
-border-radius: 6px;
+padding: 10px 12px;
+border: 1px solid #334155;
+border-radius: 8px;
 font-size: 15px;
-background: #fff;
-color: #222;
+background: #0f172a;
+color: #f8fafc;
 }
 input:read-only {
-background: #e9ecef;
-color: #495057;
+background: #334155;
+color: #94a3b8;
 }
 .toggle-group {
 display: flex;
@@ -67,73 +92,77 @@ margin-bottom: 8px;
 }
 .toggle-btn {
 flex: 1;
-padding: 8px 10px;
-border: 1px solid #007bff;
-border-radius: 6px;
-background: #fff;
-color: #007bff;
+padding: 9px 10px;
+border: 1px solid #3b82f6;
+border-radius: 8px;
+background: transparent;
+color: #60a5fa;
 font-size: 14px;
 font-weight: 600;
 cursor: pointer;
 transition: background 0.15s, color 0.15s;
 }
 .toggle-btn.active {
-background: #007bff;
+background: #2563eb;
 color: #fff;
 }
 .hint {
 font-size: 12px;
-color: #666;
+color: #94a3b8;
 margin-top: 4px;
 }
 .result {
 margin-top: 16px;
 padding: 14px;
-background: #f8f9fa;
-border-radius: 8px;
-border: 1px solid #dee2e6;
+background: #0f172a;
+border-radius: 10px;
+border: 1px solid #334155;
 }
 .result h3 {
 margin: 0 0 8px 0;
 font-size: 15px;
-color: #333;
+color: #e2e8f0;
 }
 .result p {
 margin: 6px 0;
 font-size: 16px;
 font-weight: 700;
-color: #0056b3;
+color: #60a5fa;
 }
-.kasko-mandatory { color: #c0392b !important; }
-.kasko-optional { color: #27ae60 !important; }
+.kasko-mandatory { color: #f87171 !important; }
+.kasko-optional { color: #4ade80 !important; }
 .btn {
 display: block;
 width: 100%;
 padding: 12px;
-background-color: #007bff;
+background-color: #2563eb;
 color: #fff;
 border: none;
-border-radius: 6px;
+border-radius: 8px;
 font-size: 15px;
 font-weight: 600;
 cursor: pointer;
 margin-top: 12px;
 }
-.btn:hover { background-color: #0056b3; }
-.btn-secondary { background-color: #6c757d; }
-.btn-secondary:hover { background-color: #545b62; }
-.btn-row {
-display: flex;
-gap: 10px;
-}
+.btn:hover { background-color: #1d4ed8; }
+.btn-secondary { background-color: #475569; }
+.btn-secondary:hover { background-color: #334155; }
+.btn-row { display: flex; gap: 10px; }
 .car-item {
 padding: 10px 0;
-border-bottom: 1px solid #eee;
+border-bottom: 1px solid #334155;
 }
 .car-item:last-child { border-bottom: none; }
+.car-item img {
+width: 100%;
+max-height: 180px;
+object-fit: cover;
+border-radius: 8px;
+margin-bottom: 8px;
+}
 .car-meta {
 font-size: 13px;
-color: #555;
+color: #94a3b8;
 margin-top: 4px;
 }
 .source-badge {
@@ -141,17 +170,24 @@ display: inline-block;
 font-size: 11px;
 padding: 2px 6px;
 border-radius: 4px;
-background: #e7f1ff;
-color: #0056b3;
+background: rgba(37, 99, 235, 0.2);
+color: #60a5fa;
 margin-left: 6px;
 }
 </style>
 </head>
 <body>
 <div class="container">
+<div class="brand-header">
+<span class="badge">@AVTOVKAYF</span>
+</div>
+
 <!-- Блок 1: Калькулятор лізингу -->
 <div class="card" id="leasing-calculator-section">
 <h2>Калькулятор лізингу</h2>
+<div class="car-photo-wrap">
+<img id="carPhoto" src="CAR_PHOTO_URL" alt="Фото автомобіля @AVTOVKAYF">
+</div>
 <div class="form-group">
 <label for="carPrice">Вартість автомобіля (грн):</label>
 <input type="number" id="carPrice" value="400000" min="0" step="1000">
@@ -182,7 +218,8 @@ margin-left: 6px;
 </div>
 <button type="button" class="btn" id="sendBtn">Відправити в Telegram</button>
 </div>
-<!-- Блок 2: Фільтри авто виключно за @AVTOVKAYF -->
+
+<!-- Блок 2: Фільтри авто @AVTOVKAYF -->
 <div class="card" id="car-filters-section">
 <h2>Підбір авто (@AVTOVKAYF)</h2>
 <div class="form-row">
@@ -251,18 +288,19 @@ margin-left: 6px;
 <div class="result" id="filter-results"></div>
 </div>
 </div>
+
 <script>
 (function () {
 var tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
-if (tg && typeof tg.expand === 'function') {
-tg.expand();
-}
+if (tg && typeof tg.expand === 'function') { tg.expand(); }
+
 // ===== 1. Калькулятор лізингу =====
-var COMMISSION_RATE = 0.12; // Фіксована разова комісія 12%
-var ANNUAL_RATE = 0.29; // Фіксована річна ставка 29%
+var COMMISSION_RATE = 0.12; // Прихована разова комісія 12%
+var ANNUAL_RATE = 0.29; // Річна ставка 29%
 var KASKO_RATE = 0.05; // КАСКО 5% річних
 var KASKO_THRESHOLD = 25; // Обов'язкове при авансі < 25%
-var advanceMode = 'percent'; // 'percent' або 'uah_k'
+var advanceMode = 'percent';
+
 var carPriceEl = document.getElementById('carPrice');
 var advanceValueEl = document.getElementById('advanceValue');
 var advanceLabelEl = document.getElementById('advanceLabel');
@@ -274,11 +312,11 @@ var monthlyPaymentEl = document.getElementById('monthlyPayment');
 var kaskoEl = document.getElementById('kasko');
 var commissionEl = document.getElementById('commission');
 var sendBtn = document.getElementById('sendBtn');
+
 function getAdvanceValues(price) {
 var rawVal = parseFloat(advanceValueEl.value);
 if (isNaN(rawVal) || rawVal < 0) rawVal = 0;
-var advanceUah = 0;
-var advancePercent = 0;
+var advanceUah = 0, advancePercent = 0;
 if (advanceMode === 'percent') {
 advancePercent = Math.min(rawVal, 100);
 advanceUah = price * (advancePercent / 100);
@@ -288,6 +326,7 @@ advancePercent = price > 0 ? (advanceUah / price) * 100 : 0;
 }
 return { advanceUah: advanceUah, advancePercent: advancePercent };
 }
+
 function setAdvanceMode(newMode) {
 if (newMode === advanceMode) return;
 var price = Math.max(0, parseFloat(carPriceEl.value) || 0);
@@ -300,25 +339,26 @@ advanceLabelEl.textContent = 'Перший внесок (%):';
 advanceValueEl.max = '100';
 advanceValueEl.step = '1';
 advanceValueEl.value = current.advancePercent.toFixed(1).replace(/.0latex
-/, ''); } else { modePercentBtn.classList.remove('active'); modeUahKBtn.classList.add('active'); advanceLabelEl.textContent = 'Перший внесок (тис. грн):'; advanceValueEl.removeAttribute('max'); advanceValueEl.step = '1'; advanceValueEl.value = (current.advanceUah / 1000).toFixed(1).replace(/\.0
+/, ''); } else { modeUahKBtn.classList.add('active'); modePercentBtn.classList.remove('active'); advanceLabelEl.textContent = 'Перший внесок (тис. грн):'; advanceValueEl.max = ''; advanceValueEl.step = '1'; advanceValueEl.value = (current.advanceUah / 1000).toFixed(1).replace(/\.0
 
-• /, '');
+/, '');
 }
 calculate();
 }
+
 function calculate() {
 var price = Math.max(0, parseFloat(carPriceEl.value) || 0);
 var term = Math.max(1, parseInt(termEl.value, 10) || 1);
 var adv = getAdvanceValues(price);
+
 advanceHintEl.textContent =
-'Еквівалент: ' +
-Math.round(adv.advanceUah).toLocaleString('uk-UA') +
-' грн (' +
-adv.advancePercent.toFixed(1) +
-'%)';
+'Еквівалент: ' + Math.round(adv.advanceUah).toLocaleString('uk-UA') +
+' грн (' + adv.advancePercent.toFixed(1) + '%)';
+
 var baseLoanAmount = Math.max(0, price - adv.advanceUah);
-var commission = baseLoanAmount * COMMISSION_RATE; // 12%
+var commission = baseLoanAmount * COMMISSION_RATE;
 var loanAmount = baseLoanAmount + commission;
+
 var monthlyPayment = 0;
 if (term > 0 && loanAmount > 0) {
 var monthlyRate = ANNUAL_RATE / 12;
@@ -326,30 +366,24 @@ monthlyPayment =
 (loanAmount * monthlyRate * Math.pow(1 + monthlyRate, term)) /
 (Math.pow(1 + monthlyRate, term) - 1);
 }
+
 var kaskoMonthly = (price * KASKO_RATE) / 12;
 var isKaskoMandatory = adv.advancePercent < KASKO_THRESHOLD;
 var kaskoStatus = isKaskoMandatory
 ? "обов'язково (аванс < 25%)"
 : "необов'язково (аванс ≥ 25%)";
-var totalMonthlyPayment = isKaskoMandatory
-? monthlyPayment + kaskoMonthly
-: monthlyPayment;
+var totalMonthlyPayment = isKaskoMandatory ? monthlyPayment + kaskoMonthly : monthlyPayment;
+
 monthlyPaymentEl.textContent =
 (isKaskoMandatory ? 'Щомісячний платіж (з КАСКО): ' : 'Щомісячний платіж: ') +
-Math.round(totalMonthlyPayment).toLocaleString('uk-UA') +
-' грн';
+Math.round(totalMonthlyPayment).toLocaleString('uk-UA') + ' грн';
 kaskoEl.textContent =
-'КАСКО: ' +
-Math.round(kaskoMonthly).toLocaleString('uk-UA') +
-' грн/міс. — ' +
-kaskoStatus;
+'КАСКО: ' + Math.round(kaskoMonthly).toLocaleString('uk-UA') + ' грн/міс. — ' + kaskoStatus;
 kaskoEl.className = isKaskoMandatory ? 'kasko-mandatory' : 'kasko-optional';
-// Приховане відображення комісії для клієнтів (style="display: none;")
 commissionEl.textContent =
-'Разова комісія (12%): ' +
-Math.round(commission).toLocaleString('uk-UA') +
-' грн';
+'Разова комісія (12%): ' + Math.round(commission).toLocaleString('uk-UA') + ' грн';
 }
+
 function sendData() {
 var price = Math.max(0, parseFloat(carPriceEl.value) || 0);
 var adv = getAdvanceValues(price);
@@ -369,81 +403,30 @@ tg.close();
 alert('Дані готові до відправки:\n' + JSON.stringify(data, null, 2));
 }
 }
+
 modePercentBtn.addEventListener('click', function () { setAdvanceMode('percent'); });
 modeUahKBtn.addEventListener('click', function () { setAdvanceMode('uah_k'); });
 carPriceEl.addEventListener('input', calculate);
 advanceValueEl.addEventListener('input', calculate);
 termEl.addEventListener('input', calculate);
 sendBtn.addEventListener('click', sendData);
-// ===== 2. Фільтрація авто виключно за даними @AVTOVKAYF =====
+
+// ===== 2. Фільтри авто @AVTOVKAYF =====
 var TELEGRAM_CHANNEL = 'AVTOVKAYF';
 var carsData = [];
-function parseAvtovkayfPost(postText) {
-if (typeof postText !== 'string' || !postText.trim()) return null;
-var lines = postText
-.split(/\r?\n/)
-.map(function (l) { return l.trim(); })
-.filter(Boolean);
-var nameLine = lines.find(function (l) {
-return !/\d{4}\sрік|тис.?\sкм|ціна|лізинг|м.\s*житомир|^+?[0-9\s-()]{9,}latex
-/i.test(l); }) || 'Авто'; var name = nameLine.replace(/[🔥🚗📌📍📞▫️□•]/g, '').trim(); var yearMatch = postText.match(/(\d{4})\s*рік/i); var engineMatch = postText.match(/(\d+[.,]\d+)\s*(дизель|бензин|газ|електро|гібрид)?/i); var mileageMatch = postText.match(/(\d+)\s*тис\.?\s*км/i); var priceMatch = postText.match(/ціна\s*[:\s]*([\d\s]+)\s*\
 
-• /i);
-var lower = postText.toLowerCase();
-var transmission = /(автомат|акпп|варіатор|робот|auto)/i.test(lower) ? 'auto' : 'manual';
-var transmissionLabel = transmission === 'auto' ? 'Автоматична' : 'Механічна';
-var drive = 'fwd';
-var driveLabel = 'Передній';
-if (/повн/i.test(lower)) {
-drive = 'awd';
-driveLabel = 'Повний';
-} else if (/задн/i.test(lower)) {
-drive = 'rwd';
-driveLabel = 'Задній';
-}
-var car = {
-name: name,
-year: yearMatch ? parseInt(yearMatch[1], 10) : 0,
-engine: engineMatch ? parseFloat(engineMatch[1].replace(',', '.')) : 0,
-fuel: engineMatch && engineMatch[2] ? engineMatch[2] : '',
-mileage: mileageMatch ? parseInt(mileageMatch[1], 10) * 1000 : 0,
-transmission: transmission,
-transmissionLabel: transmissionLabel,
-drive: drive,
-driveLabel: driveLabel,
-price: priceMatch ? parseInt(priceMatch[1].replace(/\s+/g, ''), 10) : 0,
-source: TELEGRAM_CHANNEL
-};
-return car.year > 0 && car.price > 0 ? car : null;
-}
-function loadCarsFromAvtovkayf(rawPosts) {
-if (!Array.isArray(rawPosts)) return;
-carsData = rawPosts
-.map(parseAvtovkayfPost)
-.filter(function (car) {
-return car !== null && car.source === TELEGRAM_CHANNEL;
-});
-applyFilters();
-}
 function applyFilters() {
-var yearMinVal = parseInt(document.getElementById('filter-year-min').value, 10);
-var yearMaxVal = parseInt(document.getElementById('filter-year-max').value, 10);
-var engineMinVal = parseFloat(document.getElementById('filter-engine-min').value);
-var engineMaxVal = parseFloat(document.getElementById('filter-engine-max').value);
-var minMileageVal = parseFloat(document.getElementById('filter-min-mileage').value);
-var maxMileageVal = parseFloat(document.getElementById('filter-max-mileage').value);
-var minPriceVal = parseFloat(document.getElementById('filter-min-price').value);
-var maxPriceVal = parseFloat(document.getElementById('filter-max-price').value);
-var yearMin = isNaN(yearMinVal) ? 0 : yearMinVal;
-var yearMax = isNaN(yearMaxVal) ? Infinity : yearMaxVal;
-var engineMin = isNaN(engineMinVal) ? 0 : engineMinVal;
-var engineMax = isNaN(engineMaxVal) ? Infinity : engineMaxVal;
-var minMileage = isNaN(minMileageVal) ? 0 : minMileageVal * 1000;
-var maxMileage = isNaN(maxMileageVal) ? Infinity : maxMileageVal * 1000;
-var minPrice = isNaN(minPriceVal) ? 0 : minPriceVal;
-var maxPrice = isNaN(maxPriceVal) ? Infinity : maxPriceVal;
+var yearMin = parseInt(document.getElementById('filter-year-min').value, 10) || 0;
+var yearMax = parseInt(document.getElementById('filter-year-max').value, 10) || Infinity;
+var engineMin = parseFloat(document.getElementById('filter-engine-min').value) || 0;
+var engineMax = parseFloat(document.getElementById('filter-engine-max').value) || Infinity;
+var minMileage = (parseFloat(document.getElementById('filter-min-mileage').value) || 0) * 1000;
+var maxMileage = (parseFloat(document.getElementById('filter-max-mileage').value) || Infinity) * 1000;
+var minPrice = parseFloat(document.getElementById('filter-min-price').value) || 0;
+var maxPrice = parseFloat(document.getElementById('filter-max-price').value) || Infinity;
 var transmission = document.getElementById('filter-transmission').value;
 var drive = document.getElementById('filter-drive').value;
+
 var filtered = carsData.filter(function (car) {
 return (
 car.source === TELEGRAM_CHANNEL &&
@@ -455,24 +438,45 @@ car.mileage >= minMileage && car.mileage <= maxMileage &&
 car.price >= minPrice && car.price <= maxPrice
 );
 });
+
 var resultsDiv = document.getElementById('filter-results');
 if (filtered.length === 0) {
 resultsDiv.innerHTML = '<p>Автомобілів з каналу @AVTOVKAYF за обраними фільтрами не знайдено.</p>';
 return;
 }
+
 var html = '<h3>Знайдено авто (' + filtered.length + '):</h3>';
 filtered.forEach(function (car) {
-html +=
-'<div class="car-item">' +
-'<strong>' + car.name + ' (' + car.year + ')</strong> — latex
-' + car.price.toLocaleString('uk-UA') + '&lt;span class="source-badge"&gt;@' + car.source + '&lt;/span&gt;' + '&lt;div class="car-meta"&gt;' + car.engine + ' л' + (car.fuel ? ' ' + car.fuel : '') + ' · ' + car.mileage.toLocaleString('uk-UA') + ' км · ' + car.transmissionLabel + ' · ' + car.driveLabel + '&lt;/div&gt;' + '&lt;/div&gt;'; }); resultsDiv.innerHTML = html; } function resetFilters() { document.getElementById('filter-year-min').value = ''; document.getElementById('filter-year-max').value = ''; document.getElementById('filter-engine-min').value = ''; document.getElementById('filter-engine-max').value = ''; document.getElementById('filter-min-mileage').value = ''; document.getElementById('filter-max-mileage').value = ''; document.getElementById('filter-transmission').value = 'all'; document.getElementById('filter-drive').value = 'all'; document.getElementById('filter-min-price').value = ''; document.getElementById('filter-max-price').value = ''; applyFilters(); } document.getElementById('filter-apply-btn').addEventListener('click', applyFilters); document.getElementById('filter-reset-btn').addEventListener('click', resetFilters); // Початкове завантаження виключно даних з @AVTOVKAYF loadCarsFromAvtovkayf([ '🔥OPEL ZAFIRA🔥\n□ 2009 рік\n□ 1.9 дизель\n□ 250 тис.км.\n□ механіка\n□ передній привід\nЦІНА:5100
+html += '<div class="car-item">';
+if (car.photoUrl) {
+html += '<img src="' + car.photoUrl + '" alt="' + car.name + '">';
+}
+html += '<strong>' + car.name + ' (' + car.year + ')</strong>' +
+'<span class="source-badge">@' + TELEGRAM_CHANNEL + '</span>' +
+'<div class="car-meta">' +
+car.engine + ' л · ' + Math.round(car.mileage / 1000) + ' тис. км · ' +
+car.transmissionLabel + ' · ' + car.driveLabel + ' · ' +
+'<strong>$' + car.price.toLocaleString('uk-UA') + '</strong>' +
+'</div></div>';
+});
+resultsDiv.innerHTML = html;
+}
 
-• 🔥'
-]);
-// Початковий розрахунок калькулятора
+document.getElementById('filter-apply-btn').addEventListener('click', applyFilters);
+document.getElementById('filter-reset-btn').addEventListener('click', function () {
+['filter-year-min','filter-year-max','filter-engine-min','filter-engine-max',
+'filter-min-mileage','filter-max-mileage','filter-min-price','filter-max-price']
+.forEach(function (id) { document.getElementById(id).value = ''; });
+document.getElementById('filter-transmission').value = 'all';
+document.getElementById('filter-drive').value = 'all';
+applyFilters();
+});
+
+window.setCarsData = function (list) {
+if (Array.isArray(list)) { carsData = list; applyFilters(); }
+};
+
 calculate();
-// Публічний метод для підвантаження нових постів з @AVTOVKAYF
-window.loadCarsFromAvtovkayf = loadCarsFromAvtovkayf;
 })();
 </script>
 </body>
