@@ -4,27 +4,29 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Калькулятор лізингу</title>
+<title>Калькулятор лізингу та фільтри авто</title>
 <style>
 body {
 font-family: Arial, sans-serif;
-background-color: #f4f6f8;
 margin: 0;
 padding: 20px;
+background-color: #f4f7f6;
 color: #333;
 }
 .container {
-max-width: 400px;
+max-width: 800px;
 margin: 0 auto;
-background: #fff;
+}
+.widget-box {
+background: #ffffff;
 padding: 20px;
-border-radius: 12px;
-box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+margin-bottom: 25px;
+border-radius: 8px;
+box-shadow: 0 4px 6px rgba(0,0,0,0.1);
 }
 h2 {
-text-align: center;
-color: #111;
-margin-bottom: 20px;
+color: #0056b3;
+margin-top: 0;
 }
 .form-group {
 margin-bottom: 15px;
@@ -33,132 +35,121 @@ label {
 display: block;
 margin-bottom: 5px;
 font-weight: bold;
-font-size: 14px;
 }
-input {
+input, select {
 width: 100%;
-padding: 10px;
+padding: 8px;
 box-sizing: border-box;
 border: 1px solid #ccc;
-border-radius: 6px;
+border-radius: 4px;
+}
+button {
+background-color: #0056b3;
+color: white;
+padding: 10px 15px;
+border: none;
+border-radius: 4px;
+cursor: pointer;
 font-size: 16px;
 }
-input:read-only {
-background-color: #e9ecef;
-color: #495057;
+button:hover {
+background-color: #004494;
 }
 .result {
-margin-top: 20px;
-padding: 15px;
-background: #f8f9fa;
-border-radius: 6px;
-border: 1px solid #dee2e6;
-}
-.result h3 {
-margin: 0 0 10px 0;
-font-size: 16px;
-color: #333;
-}
-.result p {
-margin: 5px 0;
-font-size: 18px;
+margin-top: 15px;
 font-weight: bold;
-color: #007bff;
+color: #28a745;
 }
-.btn {
-display: block;
-width: 100%;
-padding: 12px;
-background-color: #007bff;
-color: white;
-border: none;
-border-radius: 6px;
-font-size: 16px;
-cursor: pointer;
-margin-top: 20px;
-text-align: center;
-}
-.btn:hover {
-background-color: #0056b3;
+.car-item {
+padding: 10px;
+border-bottom: 1px solid #eee;
 }
 </style>
 </head>
 <body>
 <div class="container">
-<h2>Калькулятор лізингу</h2>
+<!-- Блок 1: Калькулятор лізингу -->
+<div id="leasing-calculator-section" class="widget-box">
+<h2>Калькулятор лізингу авто</h2>
 <div class="form-group">
-<label for="carPrice">Вартість автомобіля (грн):</label>
-<input type="number" id="carPrice" value="400000" min="0" oninput="calculate()">
-</div>
-<div class="form-group">
-<label for="advancePayment">Авансовий внесок (грн):</label>
-<input type="number" id="advancePayment" value="80000" min="0" oninput="calculate()">
+<label for="leasing-car-price">Вартість автомобіля (грн):</label>
+<input type="number" id="leasing-car-price" value="600000">
 </div>
 <div class="form-group">
-<label for="term">Термін (місяців):</label>
-<input type="number" id="term" value="36" min="1" oninput="calculate()">
+<label for="leasing-advance">Перший внесок (%):</label>
+<input type="number" id="leasing-advance" value="20">
 </div>
 <div class="form-group">
-<label for="interestRate">Річна ставка (%):</label>
-<input type="number" id="interestRate" value="29" readonly>
+<label for="leasing-term">Термін (місяців):</label>
+<input type="number" id="leasing-term" value="36">
 </div>
-<div class="result">
-<h3>Результат:</h3>
-<p id="monthlyPayment">Щомісячний платіж: 0 грн</p>
-<p id="kasko">КАСКО: 0 грн/міс.</p>
-<p id="commission" style="display: none;">Разова комісія (11%): 0 грн</p>
+<button id="leasing-calc-btn">Розрахувати місячний платіж</button>
+<div id="leasing-result" class="result"></div>
 </div>
-<button class="btn" onclick="sendData()">Відправити в Telegram</button>
+
+<!-- Блок 2: Фільтри для авто -->
+<div id="car-filters-section" class="widget-box">
+<h2>Фільтри для підбору авто</h2>
+<div class="form-group">
+<label for="filter-brand">Марка автомобіля:</label>
+<select id="filter-brand">
+<option value="all">Усі марки</option>
+<option value="toyota">Toyota</option>
+<option value="bmw">BMW</option>
+<option value="renault">Renault</option>
+</select>
 </div>
+<div class="form-group">
+<label for="filter-max-price">Максимальна ціна (грн):</label>
+<input type="number" id="filter-max-price" value="1000000">
+</div>
+<button id="filter-apply-btn">Застосувати фільтри</button>
+<div id="filter-results" class="result" style="color: #333;"></div>
+</div>
+</div>
+
 <script>
-function calculate() {
-const price = parseFloat(document.getElementById('carPrice').value) || 0;
-const advance = parseFloat(document.getElementById('advancePayment').value) || 0;
-const term = parseInt(document.getElementById('term').value) || 1;
-const rate = 0.29; // Фіксована річна ставка 29%
-// Розрахунок залишку після вирахування авансу з вартості авто
-const baseLoanAmount = Math.max(0, price - advance);
-// Разова комісія 11% від залишку, включена в загальну суму кредиту
-const commission = baseLoanAmount * 0.11;
-const loanAmount = baseLoanAmount + commission;
-// Ануїтетний розрахунок щомісячного платежу
-let monthlyPayment = 0;
-if (term > 0 && loanAmount > 0) {
-const monthlyRate = rate / 12;
-monthlyPayment = (loanAmount * monthlyRate * Math.pow(1 + monthlyRate, term)) / (Math.pow(1 + monthlyRate, term) - 1);
-}
-// Перевірка авансу (відсоток від вартості авто) та розрахунок КАСКО (5% річних від повної вартості авто)
-const advancePercent = price > 0 ? (advance / price) * 100 : 0;
-const kaskoMonthly = (price * 0.05) / 12;
-const isKaskoOptional = advancePercent >= 25;
-const kaskoStatus = isKaskoOptional ? "необов'язково" : "обов'язково";
-const totalMonthlyPayment = isKaskoOptional ? monthlyPayment : monthlyPayment + kaskoMonthly;
-document.getElementById('monthlyPayment').innerText = (isKaskoOptional ? 'Щомісячний платіж: ' : 'Щомісячний платіж (з КАСКО): ') + Math.round(totalMonthlyPayment).toLocaleString('uk-UA') + ' грн';
-document.getElementById('kasko').innerText = 'КАСКО: ' + Math.round(kaskoMonthly).toLocaleString('uk-UA') + ' грн/міс. — ' + kaskoStatus;
-document.getElementById('commission').innerText = 'Разова комісія (11%): ' + Math.round(commission).toLocaleString('uk-UA') + ' грн';
-}
-function sendData() {
-const price = document.getElementById('carPrice').value;
-const advance = document.getElementById('advancePayment').value;
-const term = document.getElementById('term').value;
-const payment = document.getElementById('monthlyPayment').innerText;
-const kasko = document.getElementById('kasko').innerText;
-const data = {
-carPrice: price,
-advancePayment: advance,
-term: term,
-monthlyPayment: payment,
-kasko: kasko
-};
-if (window.Telegram && window.Telegram.WebApp) {
-window.Telegram.WebApp.sendData(JSON.stringify(data));
-window.Telegram.WebApp.close();
+document.getElementById('leasing-calc-btn').addEventListener('click', function() {
+var price = parseFloat(document.getElementById('leasing-car-price').value) || 0;
+var advancePercent = parseFloat(document.getElementById('leasing-advance').value) || 0;
+var term = parseInt(document.getElementById('leasing-term').value) || 1;
+
+var loanAmount = price * (1 - advancePercent / 100);
+var monthlyRate = 0.15 / 12;
+var monthlyPayment = (loanAmount * monthlyRate * Math.pow(1 + monthlyRate, term)) / (Math.pow(1 + monthlyRate, term) - 1);
+
+var resultDiv = document.getElementById('leasing-result');
+resultDiv.textContent = 'Щомісячний платіж: ' + Math.round(monthlyPayment).toLocaleString() + ' грн';
+});
+
+var carsData = [
+{ brand: 'toyota', name: 'Toyota Corolla', price: 550000 },
+{ brand: 'bmw', name: 'BMW X5', price: 1200000 },
+{ brand: 'renault', name: 'Renault Duster', price: 450000 },
+{ brand: 'toyota', name: 'Toyota RAV4', price: 900000 }
+ ];
+
+document.getElementById('filter-apply-btn').addEventListener('click', function() {
+var selectedBrand = document.getElementById('filter-brand').value;
+var maxPrice = parseFloat(document.getElementById('filter-max-price').value) || Infinity;
+
+var filtered = carsData.filter(function(car) {
+var brandMatch = selectedBrand === 'all' || car.brand === selectedBrand;
+var priceMatch = car.price <= maxPrice;
+return brandMatch && priceMatch;
+});
+
+var resultsDiv = document.getElementById('filter-results');
+if (filtered.length === 0) {
+resultsDiv.innerHTML = '<p>Автомобілів за вашим запитом не знайдено.</p>';
 } else {
-alert('Дані готові до відправки: \n' + JSON.stringify(data, null, 2));
+var html = '<h4>Знайдені авто:</h4>';
+filtered.forEach(function(car) {
+html += '<div class="car-item">' + car.name + ' — ' + car.price.toLocaleString() + ' грн</div>';
+});
+resultsDiv.innerHTML = html;
 }
-}
-// Початковий розрахунок при завантаженні
-calculate();
+});
 </script>
 </body>
 </html>
