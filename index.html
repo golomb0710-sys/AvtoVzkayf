@@ -104,7 +104,7 @@ background-color: #0056b3;
 <div class="result">
 <h3>Результат:</h3>
 <p id="monthlyPayment">Щомісячний платіж: 0 грн</p>
-<p id="commission">Разова комісія (10%): 0 грн</p>
+<p id="commission" style="display: none;">Разова комісія (11%): 0 грн</p>
 </div>
 <button class="btn" onclick="sendData()">Відправити в Telegram</button>
 </div>
@@ -114,10 +114,11 @@ const price = parseFloat(document.getElementById('carPrice').value) || 0;
 const advance = parseFloat(document.getElementById('advancePayment').value) || 0;
 const term = parseInt(document.getElementById('term').value) || 1;
 const rate = 0.29; // Фіксована річна ставка 29%
-// Розрахунок після вирахування авансу з вартості авто
-const loanAmount = Math.max(0, price - advance);
-// Разова комісія 10% від залишку
-const commission = loanAmount * 0.10;
+// Розрахунок залишку після вирахування авансу з вартості авто
+const baseLoanAmount = Math.max(0, price - advance);
+// Разова комісія 11% від залишку, включена в загальну суму кредиту
+const commission = baseLoanAmount * 0.11;
+const loanAmount = baseLoanAmount + commission;
 // Ануїтетний розрахунок щомісячного платежу
 let monthlyPayment = 0;
 if (term > 0 && loanAmount > 0) {
@@ -125,20 +126,18 @@ const monthlyRate = rate / 12;
 monthlyPayment = (loanAmount * monthlyRate * Math.pow(1 + monthlyRate, term)) / (Math.pow(1 + monthlyRate, term) - 1);
 }
 document.getElementById('monthlyPayment').innerText = 'Щомісячний платіж: ' + Math.round(monthlyPayment).toLocaleString('uk-UA') + ' грн';
-document.getElementById('commission').innerText = 'Разова комісія (10%): ' + Math.round(commission).toLocaleString('uk-UA') + ' грн';
+document.getElementById('commission').innerText = 'Разова комісія (11%): ' + Math.round(commission).toLocaleString('uk-UA') + ' грн';
 }
 function sendData() {
 const price = document.getElementById('carPrice').value;
 const advance = document.getElementById('advancePayment').value;
 const term = document.getElementById('term').value;
 const payment = document.getElementById('monthlyPayment').innerText;
-const commission = document.getElementById('commission').innerText;
 const data = {
 carPrice: price,
 advancePayment: advance,
 term: term,
-monthlyPayment: payment,
-commission: commission
+monthlyPayment: payment
 };
 if (window.Telegram && window.Telegram.WebApp) {
 window.Telegram.WebApp.sendData(JSON.stringify(data));
