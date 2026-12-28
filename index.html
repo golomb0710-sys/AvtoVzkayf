@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="uk">
 <head>
@@ -31,6 +30,13 @@ margin-top: 0;
 .form-group {
 margin-bottom: 15px;
 }
+.form-row {
+display: flex;
+gap: 12px;
+}
+.form-row .form-group {
+flex: 1;
+}
 label {
 display: block;
 margin-bottom: 5px;
@@ -42,6 +48,11 @@ padding: 8px;
 box-sizing: border-box;
 border: 1px solid #ccc;
 border-radius: 4px;
+}
+.btn-row {
+display: flex;
+gap: 10px;
+flex-wrap: wrap;
 }
 button {
 background-color: #0056b3;
@@ -55,6 +66,12 @@ font-size: 16px;
 button:hover {
 background-color: #004494;
 }
+button.secondary {
+background-color: #6c757d;
+}
+button.secondary:hover {
+background-color: #545b62;
+}
 .result {
 margin-top: 15px;
 font-weight: bold;
@@ -63,6 +80,12 @@ color: #28a745;
 .car-item {
 padding: 10px;
 border-bottom: 1px solid #eee;
+}
+.car-meta {
+font-size: 13px;
+color: #555;
+font-weight: normal;
+margin-top: 4px;
 }
 </style>
 </head>
@@ -90,6 +113,8 @@ border-bottom: 1px solid #eee;
 <!-- Блок 2: Фільтри для авто -->
 <div id="car-filters-section" class="widget-box">
 <h2>Фільтри для підбору авто</h2>
+
+<div class="form-row">
 <div class="form-group">
 <label for="filter-brand">Марка автомобіля:</label>
 <select id="filter-brand">
@@ -100,10 +125,75 @@ border-bottom: 1px solid #eee;
 </select>
 </div>
 <div class="form-group">
+<label for="filter-model">Модель:</label>
+<input type="text" id="filter-model" placeholder="Наприклад: Corolla, X5">
+</div>
+</div>
+
+<div class="form-row">
+<div class="form-group">
+<label for="filter-year-min">Рік випуску (від):</label>
+<input type="number" id="filter-year-min" placeholder="2015">
+</div>
+<div class="form-group">
+<label for="filter-year-max">Рік випуску (до):</label>
+<input type="number" id="filter-year-max" placeholder="2026">
+</div>
+</div>
+
+<div class="form-row">
+<div class="form-group">
+<label for="filter-engine-min">Об'єм двигуна, л (від):</label>
+<input type="number" id="filter-engine-min" step="0.1" placeholder="1.0">
+</div>
+<div class="form-group">
+<label for="filter-engine-max">Об'єм двигуна, л (до):</label>
+<input type="number" id="filter-engine-max" step="0.1" placeholder="4.0">
+</div>
+</div>
+
+<div class="form-group">
+<label for="filter-max-mileage">Максимальний пробіг (км):</label>
+<input type="number" id="filter-max-mileage" placeholder="200000">
+</div>
+
+<div class="form-row">
+<div class="form-group">
+<label for="filter-transmission">Тип КПП:</label>
+<select id="filter-transmission">
+<option value="all">Усі</option>
+<option value="manual">Механіка</option>
+<option value="auto">Автомат</option>
+<option value="cvt">Варіатор</option>
+<option value="robot">Робот</option>
+</select>
+</div>
+<div class="form-group">
+<label for="filter-drive">Привід:</label>
+<select id="filter-drive">
+<option value="all">Усі</option>
+<option value="fwd">Передній</option>
+<option value="rwd">Задній</option>
+<option value="awd">Повний</option>
+</select>
+</div>
+</div>
+
+<div class="form-row">
+<div class="form-group">
+<label for="filter-min-price">Мінімальна ціна (грн):</label>
+<input type="number" id="filter-min-price" placeholder="0">
+</div>
+<div class="form-group">
 <label for="filter-max-price">Максимальна ціна (грн):</label>
 <input type="number" id="filter-max-price" value="1000000">
 </div>
+</div>
+
+<div class="btn-row">
 <button id="filter-apply-btn">Застосувати фільтри</button>
+<button id="filter-reset-btn" type="button" class="secondary">Скинути фільтри</button>
+</div>
 <div id="filter-results" class="result" style="color: #333;"></div>
 </div>
 </div>
@@ -123,32 +213,64 @@ resultDiv.textContent = 'Щомісячний платіж: ' + Math.round(month
 });
 
 var carsData = [
-{ brand: 'toyota', name: 'Toyota Corolla', price: 550000 },
-{ brand: 'bmw', name: 'BMW X5', price: 1200000 },
-{ brand: 'renault', name: 'Renault Duster', price: 450000 },
-{ brand: 'toyota', name: 'Toyota RAV4', price: 900000 }
- ];
+{ brand: 'toyota', model: 'Corolla', name: 'Toyota Corolla', year: 2019, engine: 1.6, mileage: 85000, transmission: 'cvt', transmissionLabel: 'Варіатор', drive: 'fwd', driveLabel: 'Передній', price: 550000 },
+{ brand: 'bmw', model: 'X5', name: 'BMW X5', year: 2018, engine: 3.0, mileage: 110000, transmission: 'auto', transmissionLabel: 'Автомат', drive: 'awd', driveLabel: 'Повний', price: 1200000 },
+{ brand: 'renault', model: 'Duster', name: 'Renault Duster', year: 2020, engine: 1.5, mileage: 65000, transmission: 'manual', transmissionLabel: 'Механіка', drive: 'awd', driveLabel: 'Повний', price: 450000 },
+{ brand: 'toyota', model: 'RAV4', name: 'Toyota RAV4', year: 2021, engine: 2.5, mileage: 45000, transmission: 'auto', transmissionLabel: 'Автомат', drive: 'awd', driveLabel: 'Повний', price: 900000 }
+];
 
-document.getElementById('filter-apply-btn').addEventListener('click', function() {
+function applyFilters() {
 var selectedBrand = document.getElementById('filter-brand').value;
+var modelQuery = document.getElementById('filter-model').value.trim().toLowerCase();
+var yearMin = parseInt(document.getElementById('filter-year-min').value) || 0;
+var yearMax = parseInt(document.getElementById('filter-year-max').value) || Infinity;
+var engineMin = parseFloat(document.getElementById('filter-engine-min').value) || 0;
+var engineMax = parseFloat(document.getElementById('filter-engine-max').value) || Infinity;
+var maxMileage = parseInt(document.getElementById('filter-max-mileage').value) || Infinity;
+var transmission = document.getElementById('filter-transmission').value;
+var drive = document.getElementById('filter-drive').value;
+var minPrice = parseFloat(document.getElementById('filter-min-price').value) || 0;
 var maxPrice = parseFloat(document.getElementById('filter-max-price').value) || Infinity;
 
 var filtered = carsData.filter(function(car) {
-var brandMatch = selectedBrand === 'all' || car.brand === selectedBrand;
-var priceMatch = car.price <= maxPrice;
-return brandMatch && priceMatch;
+return (selectedBrand === 'all' || car.brand === selectedBrand)
+&& (!modelQuery || car.model.toLowerCase().indexOf(modelQuery) !== -1)
+&& (car.year >= yearMin && car.year <= yearMax)
+&& (car.engine >= engineMin && car.engine <= engineMax)
+&& (car.mileage <= maxMileage)
+&& (transmission === 'all' || car.transmission === transmission)
+&& (drive === 'all' || car.drive === drive)
+&& (car.price >= minPrice && car.price <= maxPrice);
 });
 
 var resultsDiv = document.getElementById('filter-results');
 if (filtered.length === 0) {
 resultsDiv.innerHTML = '<p>Автомобілів за вашим запитом не знайдено.</p>';
 } else {
-var html = '<h4>Знайдені авто:</h4>';
+var html = '<h4>Знайдені авто (' + filtered.length + '):</h4>';
 filtered.forEach(function(car) {
-html += '<div class="car-item">' + car.name + ' — ' + car.price.toLocaleString() + ' грн</div>';
+html += '<div class="car-item"><strong>' + car.name + ' (' + car.year + ')</strong> — ' + car.price.toLocaleString() + ' грн'
++ '<div class="car-meta">' + car.engine + ' л · ' + car.mileage.toLocaleString() + ' км · ' + car.transmissionLabel + ' · ' + car.driveLabel + '</div></div>';
 });
 resultsDiv.innerHTML = html;
 }
+}
+
+document.getElementById('filter-apply-btn').addEventListener('click', applyFilters);
+
+document.getElementById('filter-reset-btn').addEventListener('click', function() {
+document.getElementById('filter-brand').value = 'all';
+document.getElementById('filter-model').value = '';
+document.getElementById('filter-year-min').value = '';
+document.getElementById('filter-year-max').value = '';
+document.getElementById('filter-engine-min').value = '';
+document.getElementById('filter-engine-max').value = '';
+document.getElementById('filter-max-mileage').value = '';
+document.getElementById('filter-transmission').value = 'all';
+document.getElementById('filter-drive').value = 'all';
+document.getElementById('filter-min-price').value = '';
+document.getElementById('filter-max-price').value = '';
+applyFilters();
 });
 </script>
 </body>
