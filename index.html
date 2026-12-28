@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Фільтри авто @AVTOVKAYF та калькулятор лізингу</title>
+<title>Калькулятор лізингу та фільтр авто (AVTOVKAYF)</title>
 <style>
 body {
 font-family: Arial, sans-serif;
@@ -13,22 +13,23 @@ background-color: #f4f7f6;
 color: #333;
 }
 .container {
-max-width: 800px;
+max-width: 820px;
 margin: 0 auto;
 }
 .widget-box {
 background: #ffffff;
 padding: 20px;
-margin-bottom: 25px;
-border-radius: 8px;
-box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+margin-bottom: 24px;
+border-radius: 10px;
+box-shadow: 0 4px 8px rgba(0,0,0,0.08);
 }
 h2 {
 color: #0056b3;
 margin-top: 0;
+margin-bottom: 16px;
 }
 .form-group {
-margin-bottom: 15px;
+margin-bottom: 14px;
 }
 .form-row {
 display: flex;
@@ -37,33 +38,36 @@ flex-wrap: wrap;
 }
 .form-row .form-group {
 flex: 1;
-min-width: 160px;
+min-width: 150px;
 }
 label {
 display: block;
 margin-bottom: 5px;
 font-weight: bold;
+font-size: 14px;
 }
-input, select {
+input, select, textarea {
 width: 100%;
-padding: 8px;
+padding: 9px 10px;
 box-sizing: border-box;
 border: 1px solid #ccc;
-border-radius: 4px;
+border-radius: 6px;
+font-size: 14px;
 }
 .btn-row {
 display: flex;
 gap: 10px;
 flex-wrap: wrap;
+margin-top: 8px;
 }
 button {
 background-color: #0056b3;
-color: white;
-padding: 10px 15px;
+color: #fff;
+padding: 10px 16px;
 border: none;
-border-radius: 4px;
+border-radius: 6px;
 cursor: pointer;
-font-size: 16px;
+font-size: 15px;
 }
 button:hover {
 background-color: #004494;
@@ -75,54 +79,91 @@ button.secondary:hover {
 background-color: #545b62;
 }
 .result {
-margin-top: 15px;
-font-weight: bold;
-color: #28a745;
+margin-top: 16px;
+padding: 12px 14px;
+background: #eef6ff;
+border-left: 4px solid #0056b3;
+border-radius: 6px;
+line-height: 1.5;
 }
 .car-item {
-padding: 12px;
-border-bottom: 1px solid #eee;
+padding: 10px 0;
+border-bottom: 1px solid #e6e6e6;
+}
+.car-item:last-child {
+border-bottom: none;
 }
 .car-meta {
 font-size: 13px;
 color: #555;
-font-weight: normal;
 margin-top: 4px;
+}
+.source-tag {
+display: inline-block;
+font-size: 12px;
+color: #0056b3;
+background: #e3f0ff;
+padding: 2px 6px;
+border-radius: 4px;
+margin-left: 6px;
 }
 </style>
 </head>
 <body>
 <div class="container">
-<div id="car-filters-section" class="widget-box">
-<h2>Фільтри авто @AVTOVKAYF</h2>
+<!-- Блок 1: Калькулятор лізингу -->
+<div id="leasing-calculator-section" class="widget-box">
+<h2>Калькулятор лізингу авто</h2>
 <div class="form-row">
 <div class="form-group">
-<label for="filter-brand">Марка:</label>
-<input type="text" id="filter-brand" placeholder="Напр. Toyota, Opel, BMW">
+<label for="leasing-car-price">Вартість авто (грн):</label>
+<input type="number" id="leasing-car-price" value="600000" min="0">
 </div>
 <div class="form-group">
-<label for="filter-model">Модель:</label>
-<input type="text" id="filter-model" placeholder="Напр. Zafira, Corolla, X5">
+<label for="leasing-term">Термін (місяців):</label>
+<input type="number" id="leasing-term" value="36" min="1">
 </div>
 </div>
+<div class="form-row">
+<div class="form-group">
+<label for="leasing-advance-type">Тип першого внеску:</label>
+<select id="leasing-advance-type">
+<option value="percent">Відсотки (%)</option>
+<option value="uah">Гривні (грн)</option>
+</select>
+</div>
+<div class="form-group">
+<label for="leasing-advance" id="leasing-advance-label">Перший внесок (%):</label>
+<input type="number" id="leasing-advance" value="20" min="0">
+</div>
+</div>
+<div class="form-row">
+<div class="form-group">
+<label for="leasing-rate">Базова річна ставка (%):</label>
+<input type="number" id="leasing-rate" value="15" step="0.1" min="0">
+</div>
+<div class="form-group">
+<label>Додаткові умови:</label>
+<div style="font-size:13px;color:#555;padding:9px 0;">
+Прихована комісія: <strong>12%</strong> · КАСКО на залишок: <strong>5% / рік</strong>
+</div>
+</div>
+</div>
+<button id="leasing-calc-btn" type="button">Розрахувати лізинг</button>
+<div id="leasing-result" class="result" style="display:none;"></div>
+</div>
+
+<!-- Блок 2: Фільтр авто (@AVTOVKAYF) -->
+<div id="car-filters-section" class="widget-box">
+<h2>Фільтр авто (@AVTOVKAYF)</h2>
 <div class="form-row">
 <div class="form-group">
 <label for="filter-year-min">Рік випуску (від):</label>
-<input type="number" id="filter-year-min" placeholder="2005">
+<input type="number" id="filter-year-min" placeholder="2010">
 </div>
 <div class="form-group">
 <label for="filter-year-max">Рік випуску (до):</label>
 <input type="number" id="filter-year-max" placeholder="2026">
-</div>
-</div>
-<div class="form-row">
-<div class="form-group">
-<label for="filter-min-price">Ціна, USD (від):</label>
-<input type="number" id="filter-min-price" placeholder="0">
-</div>
-<div class="form-group">
-<label for="filter-max-price">Ціна, USD (до):</label>
-<input type="number" id="filter-max-price" placeholder="30000">
 </div>
 </div>
 <div class="form-row">
@@ -132,7 +173,7 @@ margin-top: 4px;
 </div>
 <div class="form-group">
 <label for="filter-engine-max">Об'єм двигуна, л (до):</label>
-<input type="number" id="filter-engine-max" step="0.1" placeholder="5.0">
+<input type="number" id="filter-engine-max" step="0.1" placeholder="4.0">
 </div>
 </div>
 <div class="form-row">
@@ -142,7 +183,7 @@ margin-top: 4px;
 </div>
 <div class="form-group">
 <label for="filter-max-mileage">Пробіг, тис. км (до):</label>
-<input type="number" id="filter-max-mileage" placeholder="350">
+<input type="number" id="filter-max-mileage" placeholder="300">
 </div>
 </div>
 <div class="form-row">
@@ -164,103 +205,150 @@ margin-top: 4px;
 </select>
 </div>
 </div>
+<div class="form-row">
 <div class="form-group">
-<label for="filter-fuel">Пальне:</label>
-<select id="filter-fuel">
-<option value="all">Усі</option>
-<option value="дизель">Дизель</option>
-<option value="бензин">Бензин</option>
-<option value="газ">Газ/бензин</option>
-<option value="гібрид">Гібрид</option>
-<option value="електро">Електро</option>
-</select>
+<label for="filter-min-price">Ціна, USD (від):</label>
+<input type="number" id="filter-min-price" placeholder="0">
+</div>
+<div class="form-group">
+<label for="filter-max-price">Ціна, USD (до):</label>
+<input type="number" id="filter-max-price" placeholder="30000" value="30000">
+</div>
 </div>
 <div class="btn-row">
 <button id="filter-apply-btn" type="button">Застосувати фільтри</button>
 <button id="filter-reset-btn" type="button" class="secondary">Скинути фільтри</button>
 </div>
-<div id="filter-results" class="result" style="color: #333;"></div>
+<div id="filter-results" class="result"></div>
 </div>
 </div>
 
 <script>
+// ===== Константи умов лізингу =====
+var HIDDEN_FEE_RATE = 0.12; // 12% прихована комісія
+var CASCO_ANNUAL_RATE = 0.05; // 5% річних на залишок
 var TELEGRAM_CHANNEL = 'AVTOVKAYF';
 
-function normalizeText(value) {
-return String(value || '').toLowerCase().replace(/\s+/g, ' ').trim();
+// ===== Перемикач першого внеску (% / грн) =====
+var advanceTypeSelect = document.getElementById('leasing-advance-type');
+var advanceLabel = document.getElementById('leasing-advance-label');
+var advanceInput = document.getElementById('leasing-advance');
+
+advanceTypeSelect.addEventListener('change', function() {
+var price = parseFloat(document.getElementById('leasing-car-price').value) || 0;
+var currentVal = parseFloat(advanceInput.value) || 0;
+if (advanceTypeSelect.value === 'uah') {
+advanceLabel.textContent = 'Перший внесок (грн):';
+if (price > 0) {
+advanceInput.value = Math.round(price * currentVal / 100);
+}
+} else {
+advanceLabel.textContent = 'Перший внесок (%):';
+if (price > 0) {
+advanceInput.value = Math.round((currentVal / price) * 1000) / 10;
+}
+}
+});
+
+// ===== Розрахунок лізингу =====
+document.getElementById('leasing-calc-btn').addEventListener('click', function() {
+var price = Math.max(0, parseFloat(document.getElementById('leasing-car-price').value) || 0);
+var term = Math.max(1, parseInt(document.getElementById('leasing-term').value, 10) || 1);
+var annualRate = Math.max(0, parseFloat(document.getElementById('leasing-rate').value) || 0) / 100;
+var advanceType = advanceTypeSelect.value;
+var advanceVal = Math.max(0, parseFloat(advanceInput.value) || 0);
+
+var advanceUAH = advanceType === 'percent' ? price * (advanceVal / 100) : advanceVal;
+if (advanceUAH > price) advanceUAH = price;
+var advancePercent = price > 0 ? (advanceUAH / price) * 100 : 0;
+
+var baseLoan = Math.max(0, price - advanceUAH);
+var hiddenFee = baseLoan * HIDDEN_FEE_RATE;
+var financedPrincipal = baseLoan + hiddenFee;
+
+var monthlyRate = annualRate / 12;
+var annuityPayment = monthlyRate > 0
+? (financedPrincipal * monthlyRate * Math.pow(1 + monthlyRate, term)) / (Math.pow(1 + monthlyRate, term) - 1)
+: financedPrincipal / term;
+
+// Помісячний розрахунок КАСКО 5% річних на залишок боргу
+var remainingBalance = financedPrincipal;
+var totalCasco = 0;
+var firstMonthCasco = 0;
+var cascoMonthlyRate = CASCO_ANNUAL_RATE / 12;
+
+for (var m = 1; m <= term; m++) {
+var cascoThisMonth = remainingBalance * cascoMonthlyRate;
+if (m === 1) firstMonthCasco = cascoThisMonth;
+totalCasco += cascoThisMonth;
+
+var interestPart = remainingBalance * monthlyRate;
+var principalPart = annuityPayment - interestPart;
+remainingBalance = Math.max(0, remainingBalance - principalPart);
 }
 
-function splitBrandAndModel(rawName) {
-var cleaned = String(rawName || '').replace(/[^a-zA-Zа-яА-ЯіїєґІЇЄҐ0-9\s-]/g, ' ').replace(/\s+/g, ' ').trim();
-if (!cleaned) return { brand: '', model: '', name: 'Авто' };
-var parts = cleaned.split(' ');
-return {
-brand: parts[0] || '',
-model: parts.slice(1).join(' ') || '',
-name: cleaned
-};
-}
+var avgMonthlyCasco = totalCasco / term;
+var firstMonthTotal = annuityPayment + firstMonthCasco;
+var avgMonthlyTotal = annuityPayment + avgMonthlyCasco;
+var totalPaid = advanceUAH + (annuityPayment * term) + totalCasco;
 
+var fmt = function(n) { return Math.round(n).toLocaleString('uk-UA'); };
+var resultDiv = document.getElementById('leasing-result');
+resultDiv.style.display = 'block';
+resultDiv.innerHTML =
+'<strong>Перший внесок:</strong> ' + fmt(advanceUAH) + ' грн (' + advancePercent.toFixed(1) + '%)<br>' +
+'<strong>Сума фінансування (після авансу):</strong> ' + fmt(baseLoan) + ' грн<br>' +
+'<strong>Прихована комісія (12%):</strong> ' + fmt(hiddenFee) + ' грн<br>' +
+'<strong>Базовий платіж (тіло + % + комісія):</strong> ' + fmt(annuityPayment) + ' грн/міс<br>' +
+'<strong>КАСКО (5% на залишок):</strong> ' + fmt(firstMonthCasco) + ' грн (1-й міс) · середнє ' + fmt(avgMonthlyCasco) + ' грн/міс<br>' +
+'<strong>Разом 1-й платіж:</strong> <span style="color:#28a745;font-weight:bold;">' + fmt(firstMonthTotal) + ' грн</span><br>' +
+'<strong>Середній платіж/міс:</strong> <span style="color:#28a745;font-weight:bold;">' + fmt(avgMonthlyTotal) + ' грн</span><br>' +
+'<strong>Загальна сума з авансом та КАСКО:</strong> ' + fmt(totalPaid) + ' грн';
+});
+
+// ===== Парсер оголошень @AVTOVKAYF =====
 function parseAvtovkayfPost(postText) {
-var text = String(postText || '');
-var lines = text.split(/\r?\n/).map(function(l) { return l.trim(); }).filter(Boolean);
+var lines = String(postText || '').split(/\r?\n/).map(function(l) { return l.trim(); }).filter(Boolean);
 var nameLine = lines.find(function(l) {
-return !/(\d{4}\s*(?:рік|р.?)|тис.?\sкм|ціна|лізинг|м.\sЖитомир|^+?[0-9\s()-]{9,}$`)/i.test(l);
+return !/\d{4}\sрік|тис.?\sкм|ціна|лізинг|м.\s*Житомир|^+?[0-9\s-]{9,}$`/i.test(l);
 }) || 'Авто';
-var parsedName = splitBrandAndModel(nameLine);
+var name = nameLine.replace(/[🔥🚗📌📍📞▫️□]/g, '').trim();
 
-var yearMatch = text.match(/(\b(?:19|20)\d{2})\s*(?:рік|р.?)/i) || text.match(/\b((?:199|20[0-2])\d)\b/);
-var engineMatch = text.match(/(\d+[.,]\d+)\s*(?:л.?\s*)?(дизель|бензин|газ|електро|гібрид)?/i);
-var mileageMatch = text.match(/(\d+(?:[.,]\d+)?)\sтис.?\sкм/i);
-var priceMatch = text.match(/ціна\s*[:-–—]?\s*([\d\s.,]+)\s*`$/i) || text.match(/\b([\d][\d\s]{2,})\s*$`/);
+var yearMatch = postText.match(/(\d{4})\sрік/i);
+var engineMatch = postText.match(/(\d+[.,]\d+)\s(дизель|бензин|газ|електро|гібрид)?/i);
+var mileageMatch = postText.match(/(\d+)\sтис.?\sкм/i);
+var priceMatch = postText.match(/ціна\s*[:\s]([\d\s]+)\s`$/i);
 
-var lower = text.toLowerCase();
-var transmission = /(автомат|акпп|варіатор|робот|dsg|auto)/i.test(lower) ? 'auto' : 'manual';
+var lower = postText.toLowerCase();
+var transmission = /(автомат|акпп|варіатор|робот|auto)/i.test(lower) ? 'auto' : 'manual';
 var transmissionLabel = transmission === 'auto' ? 'Автоматична' : 'Механічна';
 
 var drive = 'fwd';
 var driveLabel = 'Передній';
-if (/(повн|4x4|4х4|awd|quattro|xdrive)/i.test(lower)) {
-drive = 'awd';
-driveLabel = 'Повний';
-} else if (/(задн|rwd)/i.test(lower)) {
-drive = 'rwd';
-driveLabel = 'Задній';
-}
-
-var fuel = '';
-if (/електро/i.test(lower)) fuel = 'електро';
-else if (/гібрид/i.test(lower)) fuel = 'гібрид';
-else if (/газ/i.test(lower)) fuel = 'газ';
-else if (/дизель/i.test(lower)) fuel = 'дизель';
-else if (/бензин/i.test(lower)) fuel = 'бензин';
-
-var rawPrice = priceMatch ? priceMatch[1].replace(/[\s.,]/g, '') : '0';
-var rawMileage = mileageMatch ? mileageMatch[1].replace(',', '.') : '0';
+if (/повн/i.test(lower)) { drive = 'awd'; driveLabel = 'Повний'; }
+else if (/задн/i.test(lower)) { drive = 'rwd'; driveLabel = 'Задній'; }
 
 return {
-name: parsedName.name,
-brand: parsedName.brand,
-model: parsedName.model,
+name: name,
 year: yearMatch ? parseInt(yearMatch[1], 10) : 0,
 engine: engineMatch ? parseFloat(engineMatch[1].replace(',', '.')) : 0,
-fuel: fuel,
-mileage: Math.round(parseFloat(rawMileage) * 1000),
+fuel: engineMatch && engineMatch[2] ? engineMatch[2] : '',
+mileage: mileageMatch ? parseInt(mileageMatch[1], 10) * 1000 : 0,
 transmission: transmission,
 transmissionLabel: transmissionLabel,
 drive: drive,
 driveLabel: driveLabel,
-price: parseInt(rawPrice, 10) || 0,
+price: priceMatch ? parseInt(priceMatch[1].replace(/\s+/g, ''), 10) : 0,
 source: TELEGRAM_CHANNEL
 };
 }
 
+// ===== База авто @AVTOVKAYF =====
 var carsData = [
-parseAvtovkayfPost('🔥OPEL ZAFIRA🔥\n□ 2009 рік\n□ 1.9 дизель\n□ 250 тис.км.\n□ механіка\n□ передній привід\nЦІНА:5100`$🔥'),
-{ name: 'Toyota Corolla', brand: 'Toyota', model: 'Corolla', year: 2019, engine: 1.6, fuel: 'бензин', mileage: 85000, transmission: 'auto', transmissionLabel: 'Автоматична', drive: 'fwd', driveLabel: 'Передній', price: 13500, source: TELEGRAM_CHANNEL },
-{ name: 'BMW X5', brand: 'BMW', model: 'X5', year: 2018, engine: 3.0, fuel: 'дизель', mileage: 110000, transmission: 'auto', transmissionLabel: 'Автоматична', drive: 'awd', driveLabel: 'Повний', price: 29000, source: TELEGRAM_CHANNEL },
-{ name: 'Renault Duster', brand: 'Renault', model: 'Duster', year: 2020, engine: 1.5, fuel: 'дизель', mileage: 65000, transmission: 'manual', transmissionLabel: 'Механічна', drive: 'awd', driveLabel: 'Повний', price: 11000, source: TELEGRAM_CHANNEL },
-{ name: 'Toyota RAV4', brand: 'Toyota', model: 'RAV4', year: 2021, engine: 2.5, fuel: 'гібрид', mileage: 45000, transmission: 'auto', transmissionLabel: 'Автоматична', drive: 'awd', driveLabel: 'Повний', price: 22000, source: TELEGRAM_CHANNEL }
+parseAvtovkayfPost('🔥OPEL ZAFIRA🔥\n□ 2009 рік\n□ 1.9 дизель\n□ 250 тис.км.\n□ механіка\n□ передній привід\nЦІНА: 5100$`'),
+{ name: 'Toyota Corolla', year: 2019, engine: 1.6, fuel: 'бензин', mileage: 85000, transmission: 'auto', transmissionLabel: 'Автоматична', drive: 'fwd', driveLabel: 'Передній', price: 13500, source: TELEGRAM_CHANNEL },
+{ name: 'Renault Duster', year: 2020, engine: 1.5, fuel: 'дизель', mileage: 65000, transmission: 'manual', transmissionLabel: 'Механічна', drive: 'awd', driveLabel: 'Повний', price: 11000, source: TELEGRAM_CHANNEL },
+{ name: 'Toyota RAV4', year: 2021, engine: 2.5, fuel: 'бензин', mileage: 45000, transmission: 'auto', transmissionLabel: 'Автоматична', drive: 'awd', driveLabel: 'Повний', price: 22000, source: TELEGRAM_CHANNEL }
 ];
 
 function loadCarsFromAvtovkayf(rawPosts) {
@@ -272,70 +360,56 @@ applyFilters();
 }
 
 function applyFilters() {
-var brandQuery = normalizeText(document.getElementById('filter-brand').value);
-var modelQuery = normalizeText(document.getElementById('filter-model').value);
 var yearMin = parseInt(document.getElementById('filter-year-min').value, 10) || 0;
 var yearMax = parseInt(document.getElementById('filter-year-max').value, 10) || Infinity;
-var minPrice = parseFloat(document.getElementById('filter-min-price').value) || 0;
-var maxPrice = parseFloat(document.getElementById('filter-max-price').value) || Infinity;
 var engineMin = parseFloat(document.getElementById('filter-engine-min').value) || 0;
 var engineMax = parseFloat(document.getElementById('filter-engine-max').value) || Infinity;
-var minMileageInput = parseFloat(document.getElementById('filter-min-mileage').value);
-var minMileage = isNaN(minMileageInput) ? 0 : minMileageInput * 1000;
-var maxMileageInput = parseFloat(document.getElementById('filter-max-mileage').value);
-var maxMileage = isNaN(maxMileageInput) ? Infinity : maxMileageInput * 1000;
+var minMileageIn = parseFloat(document.getElementById('filter-min-mileage').value);
+var minMileage = isNaN(minMileageIn) ? 0 : minMileageIn * 1000;
+var maxMileageIn = parseFloat(document.getElementById('filter-max-mileage').value);
+var maxMileage = isNaN(maxMileageIn) ? Infinity : maxMileageIn * 1000;
 var transmission = document.getElementById('filter-transmission').value;
 var drive = document.getElementById('filter-drive').value;
-var fuel = document.getElementById('filter-fuel').value;
+var minPrice = parseFloat(document.getElementById('filter-min-price').value) || 0;
+var maxPrice = parseFloat(document.getElementById('filter-max-price').value) || Infinity;
 
 var filtered = carsData.filter(function(car) {
-var carBrand = normalizeText(car.brand);
-var carModel = normalizeText(car.model);
-var carFull = normalizeText(car.name);
-var matchBrand = !brandQuery || carBrand.indexOf(brandQuery) !== -1 || carFull.indexOf(brandQuery) !== -1;
-var matchModel = !modelQuery || carModel.indexOf(modelQuery) !== -1 || carFull.indexOf(modelQuery) !== -1;
-var matchFuel = fuel === 'all' || normalizeText(car.fuel) === fuel;
-
-return matchBrand
-&& matchModel
-&& (car.year >= yearMin && car.year <= yearMax)
-&& (car.price >= minPrice && car.price <= maxPrice)
+return (car.year >= yearMin && car.year <= yearMax)
 && (car.engine >= engineMin && car.engine <= engineMax)
 && (car.mileage >= minMileage && car.mileage <= maxMileage)
 && (transmission === 'all' || car.transmission === transmission)
 && (drive === 'all' || car.drive === drive)
-&& matchFuel;
+&& (car.price >= minPrice && car.price <= maxPrice);
 });
 
 var resultsDiv = document.getElementById('filter-results');
 if (filtered.length === 0) {
-resultsDiv.innerHTML = '<p>Автомобілів за вашим запитом не знайдено.</p>';
-} else {
-var html = '<h4>Знайдені авто (' + filtered.length + '):</h4>';
+resultsDiv.innerHTML = 'Автомобілів за вашим запитом не знайдено.';
+return;
+}
+
+var html = '<strong>Знайдені авто (' + filtered.length + '):</strong>';
 filtered.forEach(function(car) {
-var fuelText = car.fuel ? ' ' + car.fuel : '';
-html += '<div class="car-item"><strong>' + car.name + ' (' + car.year + ')</strong> — $' + car.price.toLocaleString()
-+ '<div class="car-meta">' + car.engine + ' л' + fuelText + ' · ' + car.mileage.toLocaleString() + ' км · ' + car.transmissionLabel + ' · ' + car.driveLabel + '</div></div>';
+html += '<div class="car-item"><strong>' + car.name + ' (' + car.year + ')</strong> — `$' + car.price.toLocaleString('uk-UA') +
+'<span class="source-tag">@' + car.source + '</span>' +
+'<div class="car-meta">' + car.engine + ' л' + (car.fuel ? ' ' + car.fuel : '') + ' · ' +
+car.mileage.toLocaleString('uk-UA') + ' км · ' + car.transmissionLabel + ' · ' + car.driveLabel + '</div></div>';
 });
 resultsDiv.innerHTML = html;
-}
 }
 
 document.getElementById('filter-apply-btn').addEventListener('click', applyFilters);
 document.getElementById('filter-reset-btn').addEventListener('click', function() {
-document.getElementById('filter-brand').value = '';
-document.getElementById('filter-model').value = '';
 document.getElementById('filter-year-min').value = '';
 document.getElementById('filter-year-max').value = '';
-document.getElementById('filter-min-price').value = '';
-document.getElementById('filter-max-price').value = '';
 document.getElementById('filter-engine-min').value = '';
 document.getElementById('filter-engine-max').value = '';
 document.getElementById('filter-min-mileage').value = '';
 document.getElementById('filter-max-mileage').value = '';
 document.getElementById('filter-transmission').value = 'all';
 document.getElementById('filter-drive').value = 'all';
-document.getElementById('filter-fuel').value = 'all';
+document.getElementById('filter-min-price').value = '';
+document.getElementById('filter-max-price').value = '';
 applyFilters();
 });
 
