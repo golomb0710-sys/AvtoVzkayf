@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Калькулятор лізингу та фільтри авто @AVTOVKAYF</title>
+<title>Калькулятор лізингу @AVTOVKAYF</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 • { box-sizing: border-box; }
@@ -63,8 +63,6 @@ max-height: 240px;
 object-fit: cover;
 }
 .form-group { margin-bottom: 14px; }
-.form-row { display: flex; gap: 10px; }
-.form-row .form-group { flex: 1; }
 label {
 display: block;
 margin-bottom: 5px;
@@ -72,7 +70,7 @@ font-weight: 600;
 font-size: 13px;
 color: #cbd5e1;
 }
-input, select {
+input {
 width: 100%;
 padding: 10px 12px;
 border: 1px solid #334155;
@@ -145,35 +143,6 @@ cursor: pointer;
 margin-top: 12px;
 }
 .btn:hover { background-color: #1d4ed8; }
-.btn-secondary { background-color: #475569; }
-.btn-secondary:hover { background-color: #334155; }
-.btn-row { display: flex; gap: 10px; }
-.car-item {
-padding: 10px 0;
-border-bottom: 1px solid #334155;
-}
-.car-item:last-child { border-bottom: none; }
-.car-item img {
-width: 100%;
-max-height: 180px;
-object-fit: cover;
-border-radius: 8px;
-margin-bottom: 8px;
-}
-.car-meta {
-font-size: 13px;
-color: #94a3b8;
-margin-top: 4px;
-}
-.source-badge {
-display: inline-block;
-font-size: 11px;
-padding: 2px 6px;
-border-radius: 4px;
-background: rgba(37, 99, 235, 0.2);
-color: #60a5fa;
-margin-left: 6px;
-}
 </style>
 </head>
 <body>
@@ -181,8 +150,6 @@ margin-left: 6px;
 <div class="brand-header">
 <span class="badge">@AVTOVKAYF</span>
 </div>
-
-<!-- Блок 1: Калькулятор лізингу -->
 <div class="card" id="leasing-calculator-section">
 <h2>Калькулятор лізингу</h2>
 <div class="car-photo-wrap">
@@ -218,83 +185,12 @@ margin-left: 6px;
 </div>
 <button type="button" class="btn" id="sendBtn">Відправити в Telegram</button>
 </div>
-
-<!-- Блок 2: Фільтри авто @AVTOVKAYF -->
-<div class="card" id="car-filters-section">
-<h2>Підбір авто (@AVTOVKAYF)</h2>
-<div class="form-row">
-<div class="form-group">
-<label for="filter-year-min">Рік (від):</label>
-<input type="number" id="filter-year-min" placeholder="2005">
 </div>
-<div class="form-group">
-<label for="filter-year-max">Рік (до):</label>
-<input type="number" id="filter-year-max" placeholder="2026">
-</div>
-</div>
-<div class="form-row">
-<div class="form-group">
-<label for="filter-engine-min">Об'єм, л (від):</label>
-<input type="number" id="filter-engine-min" step="0.1" placeholder="1.0">
-</div>
-<div class="form-group">
-<label for="filter-engine-max">Об'єм, л (до):</label>
-<input type="number" id="filter-engine-max" step="0.1" placeholder="4.0">
-</div>
-</div>
-<div class="form-row">
-<div class="form-group">
-<label for="filter-min-mileage">Пробіг, тис. км (від):</label>
-<input type="number" id="filter-min-mileage" placeholder="0">
-</div>
-<div class="form-group">
-<label for="filter-max-mileage">Пробіг, тис. км (до):</label>
-<input type="number" id="filter-max-mileage" placeholder="350">
-</div>
-</div>
-<div class="form-row">
-<div class="form-group">
-<label for="filter-transmission">Коробка передач:</label>
-<select id="filter-transmission">
-<option value="all">Усі</option>
-<option value="auto">Автоматична</option>
-<option value="manual">Механічна</option>
-</select>
-</div>
-<div class="form-group">
-<label for="filter-drive">Привід:</label>
-<select id="filter-drive">
-<option value="all">Усі</option>
-<option value="fwd">Передній</option>
-<option value="rwd">Задній</option>
-<option value="awd">Повний</option>
-</select>
-</div>
-</div>
-<div class="form-row">
-<div class="form-group">
-<label for="filter-min-price">Ціна, USD (від):</label>
-<input type="number" id="filter-min-price" placeholder="0">
-</div>
-<div class="form-group">
-<label for="filter-max-price">Ціна, USD (до):</label>
-<input type="number" id="filter-max-price" placeholder="30000">
-</div>
-</div>
-<div class="btn-row">
-<button type="button" class="btn" id="filter-apply-btn">Застосувати фільтри</button>
-<button type="button" class="btn btn-secondary" id="filter-reset-btn">Скинути</button>
-</div>
-<div class="result" id="filter-results"></div>
-</div>
-</div>
-
 <script>
 (function () {
 var tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
 if (tg && typeof tg.expand === 'function') { tg.expand(); }
 
-// ===== 1. Калькулятор лізингу =====
 var COMMISSION_RATE = 0.12; // Прихована разова комісія 12%
 var ANNUAL_RATE = 0.29; // Річна ставка 29%
 var KASKO_RATE = 0.05; // КАСКО 5% річних
@@ -339,7 +235,7 @@ advanceLabelEl.textContent = 'Перший внесок (%):';
 advanceValueEl.max = '100';
 advanceValueEl.step = '1';
 advanceValueEl.value = current.advancePercent.toFixed(1).replace(/.0latex
-/, ''); } else { modeUahKBtn.classList.add('active'); modePercentBtn.classList.remove('active'); advanceLabelEl.textContent = 'Перший внесок (тис. грн):'; advanceValueEl.max = ''; advanceValueEl.step = '1'; advanceValueEl.value = (current.advanceUah / 1000).toFixed(1).replace(/\.0
+/, ''); } else { modePercentBtn.classList.remove('active'); modeUahKBtn.classList.add('active'); advanceLabelEl.textContent = 'Перший внесок (тис. грн):'; advanceValueEl.removeAttribute('max'); advanceValueEl.step = '1'; advanceValueEl.value = (current.advanceUah / 1000).toFixed(1).replace(/\.0
 
 /, '');
 }
@@ -410,71 +306,6 @@ carPriceEl.addEventListener('input', calculate);
 advanceValueEl.addEventListener('input', calculate);
 termEl.addEventListener('input', calculate);
 sendBtn.addEventListener('click', sendData);
-
-// ===== 2. Фільтри авто @AVTOVKAYF =====
-var TELEGRAM_CHANNEL = 'AVTOVKAYF';
-var carsData = [];
-
-function applyFilters() {
-var yearMin = parseInt(document.getElementById('filter-year-min').value, 10) || 0;
-var yearMax = parseInt(document.getElementById('filter-year-max').value, 10) || Infinity;
-var engineMin = parseFloat(document.getElementById('filter-engine-min').value) || 0;
-var engineMax = parseFloat(document.getElementById('filter-engine-max').value) || Infinity;
-var minMileage = (parseFloat(document.getElementById('filter-min-mileage').value) || 0) * 1000;
-var maxMileage = (parseFloat(document.getElementById('filter-max-mileage').value) || Infinity) * 1000;
-var minPrice = parseFloat(document.getElementById('filter-min-price').value) || 0;
-var maxPrice = parseFloat(document.getElementById('filter-max-price').value) || Infinity;
-var transmission = document.getElementById('filter-transmission').value;
-var drive = document.getElementById('filter-drive').value;
-
-var filtered = carsData.filter(function (car) {
-return (
-car.source === TELEGRAM_CHANNEL &&
-car.year >= yearMin && car.year <= yearMax &&
-car.engine >= engineMin && car.engine <= engineMax &&
-car.mileage >= minMileage && car.mileage <= maxMileage &&
-(transmission === 'all' || car.transmission === transmission) &&
-(drive === 'all' || car.drive === drive) &&
-car.price >= minPrice && car.price <= maxPrice
-);
-});
-
-var resultsDiv = document.getElementById('filter-results');
-if (filtered.length === 0) {
-resultsDiv.innerHTML = '<p>Автомобілів з каналу @AVTOVKAYF за обраними фільтрами не знайдено.</p>';
-return;
-}
-
-var html = '<h3>Знайдено авто (' + filtered.length + '):</h3>';
-filtered.forEach(function (car) {
-html += '<div class="car-item">';
-if (car.photoUrl) {
-html += '<img src="' + car.photoUrl + '" alt="' + car.name + '">';
-}
-html += '<strong>' + car.name + ' (' + car.year + ')</strong>' +
-'<span class="source-badge">@' + TELEGRAM_CHANNEL + '</span>' +
-'<div class="car-meta">' +
-car.engine + ' л · ' + Math.round(car.mileage / 1000) + ' тис. км · ' +
-car.transmissionLabel + ' · ' + car.driveLabel + ' · ' +
-'<strong>$' + car.price.toLocaleString('uk-UA') + '</strong>' +
-'</div></div>';
-});
-resultsDiv.innerHTML = html;
-}
-
-document.getElementById('filter-apply-btn').addEventListener('click', applyFilters);
-document.getElementById('filter-reset-btn').addEventListener('click', function () {
-['filter-year-min','filter-year-max','filter-engine-min','filter-engine-max',
-'filter-min-mileage','filter-max-mileage','filter-min-price','filter-max-price']
-.forEach(function (id) { document.getElementById(id).value = ''; });
-document.getElementById('filter-transmission').value = 'all';
-document.getElementById('filter-drive').value = 'all';
-applyFilters();
-});
-
-window.setCarsData = function (list) {
-if (Array.isArray(list)) { carsData = list; applyFilters(); }
-};
 
 calculate();
 })();
