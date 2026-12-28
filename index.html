@@ -245,3 +245,54 @@ applyFilters();
 </script>
 </body>
 </html>
+
+/* ===== Оновлена JS-логіка для Telegram-каналу @AVTOVKAYF ===== */
+var TELEGRAM_CHANNEL = 'AVTOVKAYF';
+
+function parseAvtovkayfPost(postText) {
+var lines = postText.split(/\r?\n/).map(function(l) { return l.trim(); }).filter(Boolean);
+var nameLine = lines.find(function(l) {
+return !/\d{4}\sрік|тис.?\sкм|ціна|лізинг|м.\s*Житомир|^+?[0-9\s-]{9,}$`/i.test(l);
+}) || 'Авто';
+var name = nameLine.replace(/[🔥🚗📌📍📞▫️□]/g, '').trim();
+
+var yearMatch = postText.match(/(\d{4})\sрік/i);
+var engineMatch = postText.match(/(\d+[.,]\d+)\s(дизель|бензин|газ|електро|гібрид)?/i);
+var mileageMatch = postText.match(/(\d+)\sтис.?\sкм/i);
+var priceMatch = postText.match(/ціна\s*[:\s]([\d\s]+)\s`$/i);
+
+var lower = postText.toLowerCase();
+var transmission = /(автомат|акпп|варіатор|робот|auto)/i.test(lower) ? 'auto' : 'manual';
+var transmissionLabel = transmission === 'auto' ? 'Автоматична' : 'Механічна';
+
+var drive = 'fwd';
+var driveLabel = 'Передній';
+if (/повн/i.test(lower)) { drive = 'awd'; driveLabel = 'Повний'; }
+else if (/задн/i.test(lower)) { drive = 'rwd'; driveLabel = 'Задній'; }
+
+return {
+name: name,
+year: yearMatch ? parseInt(yearMatch[1], 10) : 0,
+engine: engineMatch ? parseFloat(engineMatch[1].replace(',', '.')) : 0,
+fuel: engineMatch && engineMatch[2] ? engineMatch[2] : '',
+mileage: mileageMatch ? parseInt(mileageMatch[1], 10) * 1000 : 0,
+transmission: transmission,
+transmissionLabel: transmissionLabel,
+drive: drive,
+driveLabel: driveLabel,
+price: priceMatch ? parseInt(priceMatch[1].replace(/\s+/g, ''), 10) : 0,
+source: TELEGRAM_CHANNEL
+};
+}
+
+function loadCarsFromAvtovkayf(rawPosts) {
+if (!Array.isArray(rawPosts) || rawPosts.length === 0) return;
+carsData = rawPosts.map(parseAvtovkayfPost).filter(function(car) {
+return car.price > 0 && car.year > 0;
+});
+applyFilters();
+}
+
+// Приклад поста з @AVTOVKAYF:
+carsData.unshift(parseAvtovkayfPost('🔥OPEL ZAFIRA🔥\n□ 2009 рік\n□ 1.9 дизель\n□ 250 тис.км.\n□ механіка\n□ передній привід\nЦІНА:5100$🔥'));
+applyFilters();
