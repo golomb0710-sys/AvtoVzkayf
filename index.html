@@ -109,11 +109,9 @@ margin-top: 4px;
 <button id="leasing-calc-btn">Розрахувати місячний платіж</button>
 <div id="leasing-result" class="result"></div>
 </div>
-
 <!-- Блок 2: Фільтри для авто -->
 <div id="car-filters-section" class="widget-box">
 <h2>Фільтри для підбору авто</h2>
-
 <div class="form-row">
 <div class="form-group">
 <label for="filter-year-min">Рік випуску (від):</label>
@@ -124,7 +122,6 @@ margin-top: 4px;
 <input type="number" id="filter-year-max" placeholder="2026">
 </div>
 </div>
-
 <div class="form-row">
 <div class="form-group">
 <label for="filter-engine-min">Об'єм двигуна, л (від):</label>
@@ -135,12 +132,16 @@ margin-top: 4px;
 <input type="number" id="filter-engine-max" step="0.1" placeholder="4.0">
 </div>
 </div>
-
+<div class="form-row">
 <div class="form-group">
-<label for="filter-max-mileage">Максимальний пробіг (км):</label>
-<input type="number" id="filter-max-mileage" placeholder="200000">
+<label for="filter-min-mileage">Пробіг, тис. км (від):</label>
+<input type="number" id="filter-min-mileage" placeholder="0">
 </div>
-
+<div class="form-group">
+<label for="filter-max-mileage">Пробіг, тис. км (до):</label>
+<input type="number" id="filter-max-mileage" placeholder="200">
+</div>
+</div>
 <div class="form-row">
 <div class="form-group">
 <label for="filter-transmission">Тип коробки передач:</label>
@@ -160,14 +161,16 @@ margin-top: 4px;
 </select>
 </div>
 </div>
-
 <div class="form-row">
 <div class="form-group">
-<label for="filter-min-price">Мінімальна ціна ( ):</label>
-<input type="number" id="filter-max-price" value="30000">
+<label for="filter-min-price">Ціна, USD (від):</label>
+<input type="number" id="filter-min-price" placeholder="0">
+</div>
+<div class="form-group">
+<label for="filter-max-price">Ціна, USD (до):</label>
+<input type="number" id="filter-max-price" placeholder="30000" value="30000">
 </div>
 </div>
-
 <div class="btn-row">
 <button id="filter-apply-btn">Застосувати фільтри</button>
 <button id="filter-reset-btn" type="button" class="secondary">Скинути фільтри</button>
@@ -175,68 +178,63 @@ margin-top: 4px;
 <div id="filter-results" class="result" style="color: #333;"></div>
 </div>
 </div>
-
 <script>
 document.getElementById('leasing-calc-btn').addEventListener('click', function() {
 var price = parseFloat(document.getElementById('leasing-car-price').value) || 0;
 var advancePercent = parseFloat(document.getElementById('leasing-advance').value) || 0;
 var term = parseInt(document.getElementById('leasing-term').value) || 1;
-
 var loanAmount = price * (1 - advancePercent / 100);
 var monthlyRate = 0.15 / 12;
 var monthlyPayment = (loanAmount * monthlyRate * Math.pow(1 + monthlyRate, term)) / (Math.pow(1 + monthlyRate, term) - 1);
-
 var resultDiv = document.getElementById('leasing-result');
 resultDiv.textContent = 'Щомісячний платіж: ' + Math.round(monthlyPayment).toLocaleString() + ' грн';
 });
-
 var carsData = [
 { name: 'Toyota Corolla', year: 2019, engine: 1.6, mileage: 85000, transmission: 'auto', transmissionLabel: 'Автоматична', drive: 'fwd', driveLabel: 'Передній', price: 13500 },
 { name: 'BMW X5', year: 2018, engine: 3.0, mileage: 110000, transmission: 'auto', transmissionLabel: 'Автоматична', drive: 'awd', driveLabel: 'Повний', price: 29000 },
 { name: 'Renault Duster', year: 2020, engine: 1.5, mileage: 65000, transmission: 'manual', transmissionLabel: 'Механічна', drive: 'awd', driveLabel: 'Повний', price: 11000 },
 { name: 'Toyota RAV4', year: 2021, engine: 2.5, mileage: 45000, transmission: 'auto', transmissionLabel: 'Автоматична', drive: 'awd', driveLabel: 'Повний', price: 22000 }
 ];
-
 function applyFilters() {
 var yearMin = parseInt(document.getElementById('filter-year-min').value) || 0;
 var yearMax = parseInt(document.getElementById('filter-year-max').value) || Infinity;
 var engineMin = parseFloat(document.getElementById('filter-engine-min').value) || 0;
 var engineMax = parseFloat(document.getElementById('filter-engine-max').value) || Infinity;
-var maxMileage = parseInt(document.getElementById('filter-max-mileage').value) || Infinity;
+var minMileageInput = parseFloat(document.getElementById('filter-min-mileage').value);
+var minMileage = isNaN(minMileageInput) ? 0 : minMileageInput * 1000;
+var maxMileageInput = parseFloat(document.getElementById('filter-max-mileage').value);
+var maxMileage = isNaN(maxMileageInput) ? Infinity : maxMileageInput * 1000;
 var transmission = document.getElementById('filter-transmission').value;
 var drive = document.getElementById('filter-drive').value;
 var minPrice = parseFloat(document.getElementById('filter-min-price').value) || 0;
 var maxPrice = parseFloat(document.getElementById('filter-max-price').value) || Infinity;
-
 var filtered = carsData.filter(function(car) {
 return (car.year >= yearMin && car.year <= yearMax)
 && (car.engine >= engineMin && car.engine <= engineMax)
-&& (car.mileage <= maxMileage)
+&& (car.mileage >= minMileage && car.mileage <= maxMileage)
 && (transmission === 'all' || car.transmission === transmission)
 && (drive === 'all' || car.drive === drive)
 && (car.price >= minPrice && car.price <= maxPrice);
 });
-
 var resultsDiv = document.getElementById('filter-results');
 if (filtered.length === 0) {
 resultsDiv.innerHTML = '<p>Автомобілів за вашим запитом не знайдено.</p>';
 } else {
 var html = '<h4>Знайдені авто (' + filtered.length + '):</h4>';
 filtered.forEach(function(car) {
-html += '<div class="car-item"><strong>' + car.name + ' (' + car.year + ')</strong> — $' + car.price.toLocaleString()
-• '<div class="car-meta">' + car.engine + ' л · ' + car.mileage.toLocaleString() + ' км · ' + car.transmissionLabel + ' · ' + car.driveLabel + '</div></div>';
+html += '<div class="car-item"><strong>' + car.name + ' (' + car.year + ')</strong> — $' + car.price.toLocaleString() +
+'<div class="car-meta">' + car.engine + ' л · ' + car.mileage.toLocaleString() + ' км · ' + car.transmissionLabel + ' · ' + car.driveLabel + '</div></div>';
 });
 resultsDiv.innerHTML = html;
 }
 }
-
 document.getElementById('filter-apply-btn').addEventListener('click', applyFilters);
-
 document.getElementById('filter-reset-btn').addEventListener('click', function() {
 document.getElementById('filter-year-min').value = '';
 document.getElementById('filter-year-max').value = '';
 document.getElementById('filter-engine-min').value = '';
 document.getElementById('filter-engine-max').value = '';
+document.getElementById('filter-min-mileage').value = '';
 document.getElementById('filter-max-mileage').value = '';
 document.getElementById('filter-transmission').value = 'all';
 document.getElementById('filter-drive').value = 'all';
