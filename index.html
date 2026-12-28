@@ -3,151 +3,312 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Калькулятор лізингу</title>
+<title>Калькулятор лізингу @AVTOVKAYF</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
+• { box-sizing: border-box; }
 body {
-font-family: Arial, sans-serif;
-background-color: #f4f6f8;
+font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+background-color: var(--tg-theme-bg-color, #0f172a);
+color: var(--tg-theme-text-color, #f8fafc);
 margin: 0;
-padding: 20px;
-color: #333;
+padding: 16px;
 }
 .container {
-max-width: 400px;
+max-width: 600px;
 margin: 0 auto;
-background: #fff;
-padding: 20px;
-border-radius: 12px;
-box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.brand-header {
+text-align: center;
+margin-bottom: 16px;
+}
+.brand-header .badge {
+display: inline-block;
+background: #2563eb;
+color: #fff;
+font-size: 12px;
+font-weight: 700;
+letter-spacing: 1px;
+padding: 4px 12px;
+border-radius: 999px;
+margin-bottom: 6px;
+}
+.card {
+background: var(--tg-theme-secondary-bg-color, #1e293b);
+padding: 18px;
+margin-bottom: 20px;
+border-radius: 14px;
+box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+border: 1px solid rgba(255,255,255,0.08);
 }
 h2 {
+margin: 0 0 16px 0;
+font-size: 20px;
+color: #60a5fa;
 text-align: center;
-color: #111;
-margin-bottom: 20px;
 }
-.form-group {
-margin-bottom: 15px;
+.car-photo-wrap {
+width: 100%;
+margin-bottom: 14px;
+border-radius: 10px;
+overflow: hidden;
+background: #0f172a;
+border: 1px solid rgba(255,255,255,0.1);
 }
+.car-photo-wrap img {
+display: block;
+width: 100%;
+height: auto;
+max-height: 240px;
+object-fit: cover;
+}
+.form-group { margin-bottom: 14px; }
 label {
 display: block;
 margin-bottom: 5px;
-font-weight: bold;
-font-size: 14px;
+font-weight: 600;
+font-size: 13px;
+color: #cbd5e1;
 }
 input {
 width: 100%;
-padding: 10px;
-box-sizing: border-box;
-border: 1px solid #ccc;
-border-radius: 6px;
-font-size: 16px;
+padding: 10px 12px;
+border: 1px solid #334155;
+border-radius: 8px;
+font-size: 15px;
+background: #0f172a;
+color: #f8fafc;
 }
 input:read-only {
-background-color: #e9ecef;
-color: #495057;
+background: #334155;
+color: #94a3b8;
+}
+.toggle-group {
+display: flex;
+gap: 8px;
+margin-bottom: 8px;
+}
+.toggle-btn {
+flex: 1;
+padding: 9px 10px;
+border: 1px solid #3b82f6;
+border-radius: 8px;
+background: transparent;
+color: #60a5fa;
+font-size: 14px;
+font-weight: 600;
+cursor: pointer;
+transition: background 0.15s, color 0.15s;
+}
+.toggle-btn.active {
+background: #2563eb;
+color: #fff;
+}
+.hint {
+font-size: 12px;
+color: #94a3b8;
+margin-top: 4px;
 }
 .result {
-margin-top: 20px;
-padding: 15px;
-background: #f8f9fa;
-border-radius: 6px;
-border: 1px solid #dee2e6;
+margin-top: 16px;
+padding: 14px;
+background: #0f172a;
+border-radius: 10px;
+border: 1px solid #334155;
 }
 .result h3 {
-margin: 0 0 10px 0;
-font-size: 16px;
-color: #333;
+margin: 0 0 8px 0;
+font-size: 15px;
+color: #e2e8f0;
 }
 .result p {
-margin: 5px 0;
-font-size: 18px;
-font-weight: bold;
-color: #007bff;
+margin: 6px 0;
+font-size: 16px;
+font-weight: 700;
+color: #60a5fa;
 }
+.kasko-mandatory { color: #f87171 !important; }
+.kasko-optional { color: #4ade80 !important; }
 .btn {
 display: block;
 width: 100%;
 padding: 12px;
-background-color: #007bff;
-color: white;
+background-color: #2563eb;
+color: #fff;
 border: none;
-border-radius: 6px;
-font-size: 16px;
+border-radius: 8px;
+font-size: 15px;
+font-weight: 600;
 cursor: pointer;
-margin-top: 20px;
-text-align: center;
+margin-top: 12px;
 }
-.btn:hover {
-background-color: #0056b3;
-}
+.btn:hover { background-color: #1d4ed8; }
 </style>
 </head>
 <body>
 <div class="container">
+<div class="brand-header">
+<span class="badge">@AVTOVKAYF</span>
+</div>
+<div class="card" id="leasing-calculator-section">
 <h2>Калькулятор лізингу</h2>
-<div class="form-group">
-<label for="carPrice">Вартість автомобіля (грн):</label>
-<input type="number" id="carPrice" value="400000" min="0" oninput="calculate()">
+<div class="car-photo-wrap">
+<img id="carPhoto" src="CAR_PHOTO_URL" alt="Фото автомобіля @AVTOVKAYF">
 </div>
 <div class="form-group">
-<label for="advancePayment">Авансовий внесок (грн):</label>
-<input type="number" id="advancePayment" value="80000" min="0" oninput="calculate()">
+<label for="carPrice">Вартість автомобіля (грн):</label>
+<input type="number" id="carPrice" value="400000" min="0" step="1000">
+</div>
+<div class="form-group">
+<label>Формат першого внеску:</label>
+<div class="toggle-group" role="group" aria-label="Формат першого внеску">
+<button type="button" class="toggle-btn active" id="modePercentBtn" data-mode="percent">Відсотки (%)</button>
+<button type="button" class="toggle-btn" id="modeUahKBtn" data-mode="uah_k">Тисячі гривень (тис. грн)</button>
+</div>
+<label for="advanceValue" id="advanceLabel">Перший внесок (%):</label>
+<input type="number" id="advanceValue" value="20" min="0" max="100" step="1">
+<div class="hint" id="advanceHint">Еквівалент: 80 000 грн (20.0%)</div>
 </div>
 <div class="form-group">
 <label for="term">Термін (місяців):</label>
-<input type="number" id="term" value="36" min="1" oninput="calculate()">
+<input type="number" id="term" value="36" min="1" max="120" step="1">
 </div>
 <div class="form-group">
 <label for="interestRate">Річна ставка (%):</label>
 <input type="number" id="interestRate" value="29" readonly>
 </div>
 <div class="result">
-<h3>Результат:</h3>
+<h3>Результат розрахунку:</h3>
 <p id="monthlyPayment">Щомісячний платіж: 0 грн</p>
-<p id="commission" style="display: none;">Разова комісія (11%): 0 грн</p>
+<p id="insurance">Страховка (5%/рік): 0 грн/міс.</p>
+<p id="commission" style="display: none;">Разова комісія (12%): 0 грн</p>
 </div>
-<button class="btn" onclick="sendData()">Відправити в Telegram</button>
+<button type="button" class="btn" id="sendBtn">Відправити в Telegram</button>
+</div>
 </div>
 <script>
-function calculate() {
-const price = parseFloat(document.getElementById('carPrice').value) || 0;
-const advance = parseFloat(document.getElementById('advancePayment').value) || 0;
-const term = parseInt(document.getElementById('term').value) || 1;
-const rate = 0.29; // Фіксована річна ставка 29%
-// Розрахунок залишку після вирахування авансу з вартості авто
-const baseLoanAmount = Math.max(0, price - advance);
-// Разова комісія 11% від залишку, включена в загальну суму кредиту
-const commission = baseLoanAmount * 0.11;
-const loanAmount = baseLoanAmount + commission;
-// Ануїтетний розрахунок щомісячного платежу
-let monthlyPayment = 0;
-if (term > 0 && loanAmount > 0) {
-const monthlyRate = rate / 12;
-monthlyPayment = (loanAmount * monthlyRate * Math.pow(1 + monthlyRate, term)) / (Math.pow(1 + monthlyRate, term) - 1);
-}
-document.getElementById('monthlyPayment').innerText = 'Щомісячний платіж: ' + Math.round(monthlyPayment).toLocaleString('uk-UA') + ' грн';
-document.getElementById('commission').innerText = 'Разова комісія (11%): ' + Math.round(commission).toLocaleString('uk-UA') + ' грн';
-}
-function sendData() {
-const price = document.getElementById('carPrice').value;
-const advance = document.getElementById('advancePayment').value;
-const term = document.getElementById('term').value;
-const payment = document.getElementById('monthlyPayment').innerText;
-const data = {
-carPrice: price,
-advancePayment: advance,
-term: term,
-monthlyPayment: payment
-};
-if (window.Telegram && window.Telegram.WebApp) {
-window.Telegram.WebApp.sendData(JSON.stringify(data));
-window.Telegram.WebApp.close();
+(function () {
+var tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+if (tg && typeof tg.expand === 'function') { tg.expand(); }
+var COMMISSION_RATE = 0.12; // Прихована разова комісія 12%
+var ANNUAL_RATE = 0.29; // Річна ставка 29%
+var INSURANCE_RATE = 0.05; // Страховка 5% на рік від вартості авто
+var INSURANCE_THRESHOLD = 25; // До 25% включно — обов'язкова, більше 25% — необов'язкова
+var advanceMode = 'percent';
+var carPriceEl = document.getElementById('carPrice');
+var advanceValueEl = document.getElementById('advanceValue');
+var advanceLabelEl = document.getElementById('advanceLabel');
+var advanceHintEl = document.getElementById('advanceHint');
+var termEl = document.getElementById('term');
+var modePercentBtn = document.getElementById('modePercentBtn');
+var modeUahKBtn = document.getElementById('modeUahKBtn');
+var monthlyPaymentEl = document.getElementById('monthlyPayment');
+var insuranceEl = document.getElementById('insurance');
+var commissionEl = document.getElementById('commission');
+var sendBtn = document.getElementById('sendBtn');
+
+function getAdvanceValues(price) {
+var rawVal = parseFloat(advanceValueEl.value);
+if (isNaN(rawVal) || rawVal < 0) rawVal = 0;
+var advanceUah = 0, advancePercent = 0;
+if (advanceMode === 'percent') {
+advancePercent = Math.min(rawVal, 100);
+advanceUah = price * (advancePercent / 100);
 } else {
-alert('Дані готові до відправки: \n' + JSON.stringify(data, null, 2));
+advanceUah = Math.min(rawVal * 1000, price);
+advancePercent = price > 0 ? (advanceUah / price) * 100 : 0;
 }
+return { advanceUah: advanceUah, advancePercent: advancePercent };
 }
-// Початковий розрахунок при завантаженні
+
+function setAdvanceMode(newMode) {
+if (newMode === advanceMode) return;
+var price = Math.max(0, parseFloat(carPriceEl.value) || 0);
+var current = getAdvanceValues(price);
+advanceMode = newMode;
+if (advanceMode === 'percent') {
+modePercentBtn.classList.add('active');
+modeUahKBtn.classList.remove('active');
+advanceLabelEl.textContent = 'Перший внесок (%):';
+advanceValueEl.max = '100';
+advanceValueEl.step = '1';
+advanceValueEl.value = current.advancePercent.toFixed(1).replace(/.0latex
+/, ''); } else { modeUahKBtn.classList.add('active'); modePercentBtn.classList.remove('active'); advanceLabelEl.textContent = 'Перший внесок (тис. грн):'; advanceValueEl.removeAttribute('max'); advanceValueEl.step = '1'; advanceValueEl.value = (current.advanceUah / 1000).toFixed(1).replace(/\.0
+
+/, '');
+}
 calculate();
+}
+
+function calculate() {
+var price = Math.max(0, parseFloat(carPriceEl.value) || 0);
+var term = Math.max(1, parseInt(termEl.value, 10) || 1);
+var adv = getAdvanceValues(price);
+advanceHintEl.textContent =
+'Еквівалент: ' + Math.round(adv.advanceUah).toLocaleString('uk-UA') +
+' грн (' + adv.advancePercent.toFixed(1) + '%)';
+
+var baseLoanAmount = Math.max(0, price - adv.advanceUah);
+var commission = baseLoanAmount * COMMISSION_RATE;
+var loanAmount = baseLoanAmount + commission;
+var monthlyPayment = 0;
+if (term > 0 && loanAmount > 0) {
+var monthlyRate = ANNUAL_RATE / 12;
+monthlyPayment =
+(loanAmount * monthlyRate * Math.pow(1 + monthlyRate, term)) /
+(Math.pow(1 + monthlyRate, term) - 1);
+}
+
+var insuranceYearly = price * INSURANCE_RATE;
+var insuranceMonthly = insuranceYearly / 12;
+var isInsuranceMandatory = adv.advancePercent <= INSURANCE_THRESHOLD;
+var insuranceStatus = isInsuranceMandatory
+? "обов'язкова (аванс до 25%)"
+: "необов'язкова (аванс більше 25%)";
+var totalMonthlyPayment = isInsuranceMandatory ? monthlyPayment + insuranceMonthly : monthlyPayment;
+
+monthlyPaymentEl.textContent =
+(isInsuranceMandatory ? 'Щомісячний платіж (зі страховкою): ' : 'Щомісячний платіж: ') +
+Math.round(totalMonthlyPayment).toLocaleString('uk-UA') + ' грн';
+insuranceEl.textContent =
+'Страховка (5%/рік): ' + Math.round(insuranceMonthly).toLocaleString('uk-UA') + ' грн/міс. — ' + insuranceStatus;
+insuranceEl.className = isInsuranceMandatory ? 'kasko-mandatory' : 'kasko-optional';
+commissionEl.textContent =
+'Разова комісія (12%): ' + Math.round(commission).toLocaleString('uk-UA') + ' грн';
+}
+
+function sendData() {
+var price = Math.max(0, parseFloat(carPriceEl.value) || 0);
+var adv = getAdvanceValues(price);
+var isInsuranceMandatory = adv.advancePercent <= INSURANCE_THRESHOLD;
+var insuranceMonthly = (price * INSURANCE_RATE) / 12;
+var data = {
+carPrice: price,
+advanceMode: advanceMode,
+advanceUah: Math.round(adv.advanceUah),
+advancePercent: Number(adv.advancePercent.toFixed(1)),
+term: parseInt(termEl.value, 10) || 1,
+monthlyPayment: monthlyPaymentEl.textContent,
+insurance: insuranceEl.textContent,
+insuranceMonthly: Math.round(insuranceMonthly),
+insuranceMandatory: isInsuranceMandatory
+};
+if (tg && typeof tg.sendData === 'function') {
+tg.sendData(JSON.stringify(data));
+tg.close();
+} else {
+alert('Дані готові до відправки:\n' + JSON.stringify(data, null, 2));
+}
+}
+
+modePercentBtn.addEventListener('click', function () { setAdvanceMode('percent'); });
+modeUahKBtn.addEventListener('click', function () { setAdvanceMode('uah_k'); });
+carPriceEl.addEventListener('input', calculate);
+advanceValueEl.addEventListener('input', calculate);
+termEl.addEventListener('input', calculate);
+sendBtn.addEventListener('click', sendData);
+calculate();
+})();
 </script>
 </body>
 </html>
