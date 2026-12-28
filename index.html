@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="uk">
 <head>
@@ -84,73 +83,63 @@ background-color: #0056b3;
 </style>
 </head>
 <body>
-
 <div class="container">
 <h2>Калькулятор лізингу</h2>
-
 <div class="form-group">
 <label for="carPrice">Вартість автомобіля (грн):</label>
 <input type="number" id="carPrice" value="400000" min="0" oninput="calculate()">
 </div>
-
 <div class="form-group">
 <label for="advancePayment">Авансовий внесок (грн):</label>
 <input type="number" id="advancePayment" value="80000" min="0" oninput="calculate()">
 </div>
-
 <div class="form-group">
 <label for="term">Термін (місяців):</label>
 <input type="number" id="term" value="36" min="1" oninput="calculate()">
 </div>
-
 <div class="form-group">
 <label for="interestRate">Річна ставка (%):</label>
 <input type="number" id="interestRate" value="29" readonly>
 </div>
-
 <div class="result">
 <h3>Результат:</h3>
 <p id="monthlyPayment">Щомісячний платіж: 0 грн</p>
+<p id="commission">Разова комісія (10%): 0 грн</p>
 </div>
-
 <button class="btn" onclick="sendData()">Відправити в Telegram</button>
 </div>
-
 <script>
 function calculate() {
 const price = parseFloat(document.getElementById('carPrice').value) || 0;
 const advance = parseFloat(document.getElementById('advancePayment').value) || 0;
 const term = parseInt(document.getElementById('term').value) || 1;
 const rate = 0.29; // Фіксована річна ставка 29%
-
 // Розрахунок після вирахування авансу з вартості авто
 const loanAmount = Math.max(0, price - advance);
-
-// Ануїтетний розрахунок щомісячного платежу: (Сума * (ставка/12)) / (1 - (1 + ставка/12)^(-термін))
-// Або простий розрахунок з урахуванням річних на залишок / загальних відсотків.
-// Зазвичай стандартна формула лізингу: основний борг на місця + відсотки.
+// Разова комісія 10% від залишку
+const commission = loanAmount * 0.10;
+// Ануїтетний розрахунок щомісячного платежу
 let monthlyPayment = 0;
 if (term > 0 && loanAmount > 0) {
 const monthlyRate = rate / 12;
 monthlyPayment = (loanAmount * monthlyRate * Math.pow(1 + monthlyRate, term)) / (Math.pow(1 + monthlyRate, term) - 1);
 }
-
 document.getElementById('monthlyPayment').innerText = 'Щомісячний платіж: ' + Math.round(monthlyPayment).toLocaleString('uk-UA') + ' грн';
+document.getElementById('commission').innerText = 'Разова комісія (10%): ' + Math.round(commission).toLocaleString('uk-UA') + ' грн';
 }
-
 function sendData() {
 const price = document.getElementById('carPrice').value;
 const advance = document.getElementById('advancePayment').value;
 const term = document.getElementById('term').value;
 const payment = document.getElementById('monthlyPayment').innerText;
-
+const commission = document.getElementById('commission').innerText;
 const data = {
 carPrice: price,
 advancePayment: advance,
 term: term,
-monthlyPayment: payment
+monthlyPayment: payment,
+commission: commission
 };
-
 if (window.Telegram && window.Telegram.WebApp) {
 window.Telegram.WebApp.sendData(JSON.stringify(data));
 window.Telegram.WebApp.close();
@@ -158,10 +147,8 @@ window.Telegram.WebApp.close();
 alert('Дані готові до відправки: \n' + JSON.stringify(data, null, 2));
 }
 }
-
 // Початковий розрахунок при завантаженні
 calculate();
 </script>
-
 </body>
 </html>
