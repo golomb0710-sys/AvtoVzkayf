@@ -47,21 +47,6 @@ font-size: 20px;
 color: #60a5fa;
 text-align: center;
 }
-.car-photo-wrap {
-width: 100%;
-margin-bottom: 14px;
-border-radius: 10px;
-overflow: hidden;
-background: #0f172a;
-border: 1px solid rgba(255,255,255,0.1);
-}
-.car-photo-wrap img {
-display: block;
-width: 100%;
-height: auto;
-max-height: 240px;
-object-fit: cover;
-}
 .form-group { margin-bottom: 14px; }
 label {
 display: block;
@@ -82,27 +67,6 @@ color: #f8fafc;
 input:read-only {
 background: #334155;
 color: #94a3b8;
-}
-.toggle-group {
-display: flex;
-gap: 8px;
-margin-bottom: 8px;
-}
-.toggle-btn {
-flex: 1;
-padding: 9px 10px;
-border: 1px solid #3b82f6;
-border-radius: 8px;
-background: transparent;
-color: #60a5fa;
-font-size: 14px;
-font-weight: 600;
-cursor: pointer;
-transition: background 0.15s, color 0.15s;
-}
-.toggle-btn.active {
-background: #2563eb;
-color: #fff;
 }
 .hint {
 font-size: 12px;
@@ -127,8 +91,8 @@ font-size: 16px;
 font-weight: 700;
 color: #60a5fa;
 }
-.kasko-mandatory { color: #f87171 !important; }
-.kasko-optional { color: #4ade80 !important; }
+.insurance-mandatory { color: #f87171 !important; }
+.insurance-optional { color: #4ade80 !important; }
 .btn {
 display: block;
 width: 100%;
@@ -152,22 +116,14 @@ margin-top: 12px;
 </div>
 <div class="card" id="leasing-calculator-section">
 <h2>Калькулятор лізингу</h2>
-<div class="car-photo-wrap">
-<img id="carPhoto" src="CAR_PHOTO_URL" alt="Фото автомобіля @AVTOVKAYF">
-</div>
 <div class="form-group">
 <label for="carPrice">Вартість автомобіля (грн):</label>
 <input type="number" id="carPrice" value="400000" min="0" step="1000">
 </div>
 <div class="form-group">
-<label>Формат першого внеску:</label>
-<div class="toggle-group" role="group" aria-label="Формат першого внеску">
-<button type="button" class="toggle-btn active" id="modePercentBtn" data-mode="percent">Відсотки (%)</button>
-<button type="button" class="toggle-btn" id="modeUahKBtn" data-mode="uah_k">Тисячі гривень (тис. грн)</button>
-</div>
-<label for="advanceValue" id="advanceLabel">Перший внесок (%):</label>
-<input type="number" id="advanceValue" value="20" min="0" max="100" step="1">
-<div class="hint" id="advanceHint">Еквівалент: 80 000 грн (20.0%)</div>
+<label for="advanceUah">Перший внесок / аванс (грн):</label>
+<input type="number" id="advanceUah" value="80000" min="0" step="1000">
+<div class="hint" id="advanceHint">Це становить 20.0% від вартості авто</div>
 </div>
 <div class="form-group">
 <label for="term">Термін (місяців):</label>
@@ -190,67 +146,41 @@ margin-top: 12px;
 (function () {
 var tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
 if (tg && typeof tg.expand === 'function') { tg.expand(); }
+
 var COMMISSION_RATE = 0.12; // Прихована разова комісія 12%
 var ANNUAL_RATE = 0.29; // Річна ставка 29%
 var INSURANCE_RATE = 0.05; // Страховка 5% на рік від вартості авто
-var INSURANCE_THRESHOLD = 25; // До 25% включно — обов'язкова, більше 25% — необов'язкова
-var advanceMode = 'percent';
+var INSURANCE_THRESHOLD = 25; // До 25% включно — обов'язкова, понад 25% — необов'язкова
+
 var carPriceEl = document.getElementById('carPrice');
-var advanceValueEl = document.getElementById('advanceValue');
-var advanceLabelEl = document.getElementById('advanceLabel');
+var advanceUahEl = document.getElementById('advanceUah');
 var advanceHintEl = document.getElementById('advanceHint');
 var termEl = document.getElementById('term');
-var modePercentBtn = document.getElementById('modePercentBtn');
-var modeUahKBtn = document.getElementById('modeUahKBtn');
 var monthlyPaymentEl = document.getElementById('monthlyPayment');
 var insuranceEl = document.getElementById('insurance');
 var commissionEl = document.getElementById('commission');
 var sendBtn = document.getElementById('sendBtn');
 
 function getAdvanceValues(price) {
-var rawVal = parseFloat(advanceValueEl.value);
+var rawVal = parseFloat(advanceUahEl.value);
 if (isNaN(rawVal) || rawVal < 0) rawVal = 0;
-var advanceUah = 0, advancePercent = 0;
-if (advanceMode === 'percent') {
-advancePercent = Math.min(rawVal, 100);
-advanceUah = price * (advancePercent / 100);
-} else {
-advanceUah = Math.min(rawVal * 1000, price);
-advancePercent = price > 0 ? (advanceUah / price) * 100 : 0;
-}
+var advanceUah = Math.min(rawVal, price);
+var advancePercent = price > 0 ? (advanceUah / price) * 100 : 0;
 return { advanceUah: advanceUah, advancePercent: advancePercent };
-}
-
-function setAdvanceMode(newMode) {
-if (newMode === advanceMode) return;
-var price = Math.max(0, parseFloat(carPriceEl.value) || 0);
-var current = getAdvanceValues(price);
-advanceMode = newMode;
-if (advanceMode === 'percent') {
-modePercentBtn.classList.add('active');
-modeUahKBtn.classList.remove('active');
-advanceLabelEl.textContent = 'Перший внесок (%):';
-advanceValueEl.max = '100';
-advanceValueEl.step = '1';
-advanceValueEl.value = current.advancePercent.toFixed(1).replace(/.0latex
-/, ''); } else { modeUahKBtn.classList.add('active'); modePercentBtn.classList.remove('active'); advanceLabelEl.textContent = 'Перший внесок (тис. грн):'; advanceValueEl.removeAttribute('max'); advanceValueEl.step = '1'; advanceValueEl.value = (current.advanceUah / 1000).toFixed(1).replace(/\.0
-
-/, '');
-}
-calculate();
 }
 
 function calculate() {
 var price = Math.max(0, parseFloat(carPriceEl.value) || 0);
 var term = Math.max(1, parseInt(termEl.value, 10) || 1);
 var adv = getAdvanceValues(price);
+
 advanceHintEl.textContent =
-'Еквівалент: ' + Math.round(adv.advanceUah).toLocaleString('uk-UA') +
-' грн (' + adv.advancePercent.toFixed(1) + '%)';
+'Це становить ' + adv.advancePercent.toFixed(1) + '% від вартості авто';
 
 var baseLoanAmount = Math.max(0, price - adv.advanceUah);
 var commission = baseLoanAmount * COMMISSION_RATE;
 var loanAmount = baseLoanAmount + commission;
+
 var monthlyPayment = 0;
 if (term > 0 && loanAmount > 0) {
 var monthlyRate = ANNUAL_RATE / 12;
@@ -263,16 +193,22 @@ var insuranceYearly = price * INSURANCE_RATE;
 var insuranceMonthly = insuranceYearly / 12;
 var isInsuranceMandatory = adv.advancePercent <= INSURANCE_THRESHOLD;
 var insuranceStatus = isInsuranceMandatory
-? "обов'язкова (аванс до 25%)"
-: "необов'язкова (аванс більше 25%)";
-var totalMonthlyPayment = isInsuranceMandatory ? monthlyPayment + insuranceMonthly : monthlyPayment;
+? "обов'язкова (аванс до 25% включно)"
+: "необов'язкова (аванс понад 25%)";
+
+var totalMonthlyPayment = isInsuranceMandatory
+? monthlyPayment + insuranceMonthly
+: monthlyPayment;
 
 monthlyPaymentEl.textContent =
 (isInsuranceMandatory ? 'Щомісячний платіж (зі страховкою): ' : 'Щомісячний платіж: ') +
 Math.round(totalMonthlyPayment).toLocaleString('uk-UA') + ' грн';
+
 insuranceEl.textContent =
-'Страховка (5%/рік): ' + Math.round(insuranceMonthly).toLocaleString('uk-UA') + ' грн/міс. — ' + insuranceStatus;
-insuranceEl.className = isInsuranceMandatory ? 'kasko-mandatory' : 'kasko-optional';
+'Страховка (5%/рік): ' + Math.round(insuranceMonthly).toLocaleString('uk-UA') +
+' грн/міс. — ' + insuranceStatus;
+insuranceEl.className = isInsuranceMandatory ? 'insurance-mandatory' : 'insurance-optional';
+
 commissionEl.textContent =
 'Разова комісія (12%): ' + Math.round(commission).toLocaleString('uk-UA') + ' грн';
 }
@@ -284,7 +220,6 @@ var isInsuranceMandatory = adv.advancePercent <= INSURANCE_THRESHOLD;
 var insuranceMonthly = (price * INSURANCE_RATE) / 12;
 var data = {
 carPrice: price,
-advanceMode: advanceMode,
 advanceUah: Math.round(adv.advanceUah),
 advancePercent: Number(adv.advancePercent.toFixed(1)),
 term: parseInt(termEl.value, 10) || 1,
@@ -301,10 +236,8 @@ alert('Дані готові до відправки:\n' + JSON.stringify(data, 
 }
 }
 
-modePercentBtn.addEventListener('click', function () { setAdvanceMode('percent'); });
-modeUahKBtn.addEventListener('click', function () { setAdvanceMode('uah_k'); });
 carPriceEl.addEventListener('input', calculate);
-advanceValueEl.addEventListener('input', calculate);
+advanceUahEl.addEventListener('input', calculate);
 termEl.addEventListener('input', calculate);
 sendBtn.addEventListener('click', sendData);
 calculate();
