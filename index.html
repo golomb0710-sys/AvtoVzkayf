@@ -296,3 +296,7 @@ applyFilters();
 // Приклад поста з @AVTOVKAYF:
 carsData.unshift(parseAvtovkayfPost('🔥OPEL ZAFIRA🔥\n□ 2009 рік\n□ 1.9 дизель\n□ 250 тис.км.\n□ механіка\n□ передній привід\nЦІНА:5100$🔥'));
 applyFilters();
+
+// Додано авто з @AVTOVKAYF:
+carsData.unshift({ name: 'Daewoo Matiz', year: 2012, engine: 0.8, fuel: 'бензин', mileage: 84000, transmission: 'auto', transmissionLabel: 'Автоматична', drive: 'fwd', driveLabel: 'Передній', price: 2900, source: TELEGRAM_CHANNEL });
+applyFilters();
